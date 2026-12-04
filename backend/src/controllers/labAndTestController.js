@@ -9,7 +9,7 @@ import { parsePagination } from '../utils/pagination.js';
 import { createSourceRequestSchema } from '../validators/schemas.js';
 
 export const listPublicLaboratories = asyncHandler(async (req, res) => {
-  const { page, limit, skip } = parsePagination(req.query, 100, 20);
+  const { page, limit, skip } = parsePagination(req.query, 500, 50);
   const filter = { verificationStatus: 'verified' };
 
   if (req.query.district) {
@@ -18,9 +18,20 @@ export const listPublicLaboratories = asyncHandler(async (req, res) => {
   if (req.query.parameter) {
     filter.accreditedParameters = String(req.query.parameter);
   }
+  if (req.query.recognitionType) {
+    filter['accreditation.recognitionType'] = String(req.query.recognitionType);
+  }
+  if (req.query.locationStatus) {
+    filter.locationStatus = String(req.query.locationStatus);
+  }
+  if (req.query.management) {
+    const m = String(req.query.management).toLowerCase();
+    if (m === 'ngo') filter.phedManagementCategory = /ngo/i;
+    else if (m === 'phed') filter.phedManagementCategory = /^(?!.*ngo).*$/i;
+  }
   if (req.query.q) {
     const rx = new RegExp(escapeRegex(req.query.q), 'i');
-    filter.$or = [{ name: rx }, { laboratoryId: rx }, { district: rx }];
+    filter.$or = [{ name: rx }, { laboratoryId: rx }, { district: rx }, { address: rx }];
   }
 
   const [labs, total] = await Promise.all([

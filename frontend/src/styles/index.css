@@ -146,6 +146,22 @@
   animation: wsDrawerFade 220ms var(--motion-ease) both;
 }
 
+/* Crisp route-level entrance (non-blocking 180ms) */
+@keyframes wsPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ws-page-enter {
+  animation: wsPageEnter 200ms var(--motion-ease) both;
+}
+
 /* Reduced motion accessibility */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -166,7 +182,8 @@
   }
 
   .ws-hero-enter,
-  .ws-mobile-drawer {
+  .ws-mobile-drawer,
+  .ws-page-enter {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;

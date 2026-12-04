@@ -47,10 +47,12 @@ export const getAdminOverview = asyncHandler(async (_req, res) => {
     dataSources,
     dataSourceRecords,
     sourcesMissingCoords,
+    officialPhedSources,
     labsMissingCoords,
     labsWithVerifiedCoords,
     phedRecognizedLabs,
     nablAccreditedLabs,
+    ngoManagedLabs,
     sourcesWithTestingHistory,
     cgwbMissingCoords,
     followUps,
@@ -76,10 +78,12 @@ export const getAdminOverview = asyncHandler(async (_req, res) => {
     DataSource.countDocuments(),
     DataSource.find().sort({ lastImportAt: -1, updatedAt: -1 }),
     WaterSource.countDocuments({ 'location.coordinates.0': { $exists: false } }),
+    WaterSource.countDocuments({ recordOrigin: { $in: ['phed_wqmis', 'phed_web_gis', 'phed_source_booklet'] } }),
     Laboratory.countDocuments({ 'location.coordinates.0': { $exists: false } }),
     Laboratory.countDocuments({ 'location.coordinates.0': { $exists: true } }),
     Laboratory.countDocuments({ 'accreditation.recognitionType': 'government_recognition' }),
     Laboratory.countDocuments({ 'accreditation.recognitionType': 'nabl_accredited' }),
+    Laboratory.countDocuments({ phedManagementCategory: /ngo/i }),
     TestRecord.distinct('sourceId').then((ids) => ids.length),
     GroundwaterStation.countDocuments({ 'location.coordinates.0': { $exists: false } }),
     FollowUp.countDocuments(),
@@ -120,6 +124,8 @@ export const getAdminOverview = asyncHandler(async (_req, res) => {
   const sourceStatusSummary = {
     publicSources: {
       ...summarizeCategory('public_sources', totalSources, sourcesMissingCoords),
+      officialPhedRecords: officialPhedSources,
+      otherDocumentedRecords: Math.max(0, totalSources - officialPhedSources),
       withVerifiedCoordinates: totalSources - sourcesMissingCoords,
       withTestingHistory: sourcesWithTestingHistory,
       awaitingVerification: pendingSources,
@@ -127,6 +133,8 @@ export const getAdminOverview = asyncHandler(async (_req, res) => {
     cgwbStations: summarizeCategory('cgwb_groundwater', cgwbStations, cgwbMissingCoords),
     laboratories: {
       ...summarizeCategory('laboratories', totalLabs, labsMissingCoords),
+      phedManaged: Math.max(0, totalLabs - ngoManagedLabs),
+      ngoManaged: ngoManagedLabs,
       withVerifiedCoordinates: labsWithVerifiedCoords,
       phedRecognized: phedRecognizedLabs,
       nablAccredited: nablAccreditedLabs,
@@ -536,7 +544,13 @@ export const adminListDataSources = asyncHandler(async (_req, res) => {
 });
 
 export const adminImportPublicSources = asyncHandler(async (req, res) => {
-  const { rows, datasetName = 'Manual PHED / Official Source Import', sourceUrl = '', datasetYear = '' } = req.body || {};
+  const {
+    rows,
+    datasetName = 'Manual PHED / Official Source Import',
+    sourceUrl = '',
+    datasetYear = '',
+    recordOrigin = 'admin_registered',
+  } = req.body || {};
   if (!Array.isArray(rows) || rows.length === 0) {
     throw new AppError(400, 'rows array is required for import.', 'INVALID_IMPORT_PAYLOAD');
   }
@@ -552,7 +566,7 @@ export const adminImportPublicSources = asyncHandler(async (req, res) => {
     const district = String(r.district || '').trim();
     const block = String(r.block || '').trim();
     const village = String(r.village || '').trim();
-    const panchayat = String(r.panchayat || '').trim();
+    const gramPanchayat = String(r.gramPanchayat || r.panchayat || '').trim();
     const sourceType = String(r.sourceType || 'public_tube_well').trim();
     const sourceSite = String(r.sourceSite || r.sourceName || village || block || '').trim();
 
@@ -584,7 +598,8 @@ export const adminImportPublicSources = asyncHandler(async (req, res) => {
       lat < -90 ||
       lat > 90 ||
       lng < -180 ||
-      lng > 180
+      lng > 180 ||
+      (lat === 0 && lng === 0)
     ) {
       rejectedCount++;
       errors.push({ row: i + 1, sourceId, reason: 'Invalid GPS coordinates.' });
@@ -599,13 +614,15 @@ export const adminImportPublicSources = asyncHandler(async (req, res) => {
       sourceType,
       district,
       block,
-      panchayat,
+      gramPanchayat,
       village,
-      ...(location ? { location } : {}),
-      dataOrigin: sourceUrl || datasetName,
+      locality: String(r.locality || r.habitation || '').trim(),
+      ...(location ? { location, locationVisibility: 'exact' } : { locationVisibility: 'approximate' }),
+      recordOrigin: String(r.recordOrigin || recordOrigin || 'admin_registered').trim(),
+      sourceReference: String(r.sourceReference || sourceUrl || datasetName).trim(),
+      operationalStatus: String(r.operationalStatus || 'unknown').trim(),
       identityVerificationStatus: 'pending',
-      isPublicVisible: false,
-      submittedBy: req.session.user.id,
+      registeredBy: req.session.user.id,
     });
     importedCount++;
   }
@@ -651,6 +668,239 @@ export const adminImportPublicSources = asyncHandler(async (req, res) => {
       missingCoordinatesCount,
       errors,
     },
+  });
+});
+
+export const adminImportLaboratories = asyncHandler(async (req, res) => {
+  const {
+    rows,
+    datasetName = 'Manual Laboratory Directory Import',
+    sourceUrl = '',
+    datasetYear = '',
+  } = req.body || {};
+  if (!Array.isArray(rows) || rows.length === 0) {
+    throw new AppError(400, 'rows array is required for laboratory import.', 'INVALID_IMPORT_PAYLOAD');
+  }
+
+  let importedCount = 0;
+  let duplicatesSkipped = 0;
+  let rejectedCount = 0;
+  let missingCoordinatesCount = 0;
+  const errors = [];
+
+  for (let i = 0; i < rows.length; i++) {
+    const r = rows[i] || {};
+    const name = String(r.name || r.labName || '').trim();
+    const district = String(r.district || '').trim();
+    if (!name || !district) {
+      rejectedCount++;
+      errors.push({ row: i + 1, reason: 'Missing laboratory name or district.' });
+      continue;
+    }
+
+    const rawId = String(r.laboratoryId || '').trim();
+    const laboratoryId =
+      rawId ||
+      `LAB-${district.toUpperCase().replace(/[^A-Z0-9]+/g, '')}-${String(i + 1).padStart(4, '0')}`;
+
+    const existing = await Laboratory.findOne({
+      $or: [{ laboratoryId }, { name: new RegExp(`^${escapeRegex(name)}$`, 'i'), district: new RegExp(`^${escapeRegex(district)}$`, 'i') }],
+    }).select('_id');
+
+    if (existing) {
+      duplicatesSkipped++;
+      continue;
+    }
+
+    let location;
+    let locationStatus = 'LOCATION_UNVERIFIED';
+    const lat = r.latitude !== undefined && r.latitude !== '' ? Number(r.latitude) : null;
+    const lng = r.longitude !== undefined && r.longitude !== '' ? Number(r.longitude) : null;
+    if (lat === null || lng === null) {
+      missingCoordinatesCount++;
+    } else if (
+      Number.isNaN(lat) ||
+      Number.isNaN(lng) ||
+      lat < -90 ||
+      lat > 90 ||
+      lng < -180 ||
+      lng > 180 ||
+      (lat === 0 && lng === 0)
+    ) {
+      rejectedCount++;
+      errors.push({ row: i + 1, laboratoryId, reason: 'Invalid GPS coordinates.' });
+      continue;
+    } else {
+      location = { type: 'Point', coordinates: [lng, lat] };
+      locationStatus = 'LOCATION_VERIFIED';
+    }
+
+    const recognitionType =
+      r.recognitionType === 'nabl_accredited'
+        ? 'nabl_accredited'
+        : r.recognitionType === 'government_recognition'
+          ? 'government_recognition'
+          : 'other_documented';
+
+    const params = Array.isArray(r.accreditedParameters)
+      ? r.accreditedParameters
+      : typeof r.accreditedParameters === 'string' && r.accreditedParameters.trim()
+        ? r.accreditedParameters.split(/[;,]/).map((s) => s.trim()).filter(Boolean)
+        : [];
+
+    await Laboratory.create({
+      laboratoryId,
+      name,
+      operator: String(r.operator || 'WB PHED').trim(),
+      address: String(r.address || `${district}, West Bengal`).trim(),
+      state: 'West Bengal',
+      district,
+      phedManagementCategory: String(r.phedManagementCategory || 'Official PHED Directory').trim(),
+      laboratoryCategory: recognitionType === 'nabl_accredited' ? 'nabl_private' : 'government_phed',
+      laboratoryType: recognitionType === 'nabl_accredited' ? 'nabl_accredited' : 'phed_subdivision',
+      accreditedParameters: params,
+      parameterCount: params.length,
+      locationStatus,
+      ...(location ? { location } : {}),
+      originalReference: String(r.originalReference || sourceUrl || datasetName).trim(),
+      verificationStatus: 'pending',
+      accreditation: {
+        recognitionType,
+        accreditationBody: String(r.accreditationBody || (recognitionType === 'nabl_accredited' ? 'NABL' : 'WB PHED')).trim(),
+        certificateNumber: String(r.certificateNumber || '').trim(),
+        scopeVerificationSource: String(sourceUrl || datasetName).trim(),
+      },
+    });
+    importedCount++;
+  }
+
+  await DataSource.updateOne(
+    { sourceId: 'LABORATORIES_MANUAL_IMPORT' },
+    {
+      $set: {
+        category: 'laboratories',
+        agency: 'WB PHED / Admin Import',
+        datasetName,
+        datasetYear: String(datasetYear || new Date().getFullYear()),
+        resourceUrl: sourceUrl,
+        publisher: 'Admin-controlled CSV/JSON import',
+        lastImportAt: new Date(),
+        validationStatus: rejectedCount > 0 ? 'partial_warnings' : 'validated',
+        verificationStatus: 'pending',
+      },
+      $inc: {
+        recordCount: importedCount,
+        rejectedCount,
+        missingCoordinatesCount,
+        failedImports: rejectedCount,
+      },
+    },
+    { upsert: true }
+  );
+
+  await recordAuditLog({
+    actorId: req.session.user.id,
+    action: 'manual_import_laboratories',
+    entityType: 'DataSource',
+    entityId: 'LABORATORIES_MANUAL_IMPORT',
+    changeSummary: `Imported ${importedCount} laboratories (${duplicatesSkipped} duplicates, ${rejectedCount} rejected)`,
+    requestId: req.requestId,
+  });
+
+  res.status(201).json({
+    data: { importedCount, duplicatesSkipped, rejectedCount, missingCoordinatesCount, errors },
+  });
+});
+
+export const adminImportTests = asyncHandler(async (req, res) => {
+  const {
+    rows,
+    datasetName = 'Manual Source Testing Observations Import',
+    sourceUrl = '',
+    datasetYear = '',
+  } = req.body || {};
+  if (!Array.isArray(rows) || rows.length === 0) {
+    throw new AppError(400, 'rows array is required for test import.', 'INVALID_IMPORT_PAYLOAD');
+  }
+
+  let importedCount = 0;
+  let duplicatesSkipped = 0;
+  let rejectedCount = 0;
+  const errors = [];
+
+  for (let i = 0; i < rows.length; i++) {
+    const r = rows[i] || {};
+    const sourceId = String(r.sourceId || '').trim();
+    const laboratoryId = String(r.laboratoryId || '').trim();
+    const parameter = String(r.parameter || '').trim();
+    const value = String(r.value ?? r.originalValue ?? '').trim();
+    const unit = String(r.unit || r.originalUnit || '').trim();
+
+    if (!sourceId || !laboratoryId || !parameter || !value) {
+      rejectedCount++;
+      errors.push({ row: i + 1, sourceId, reason: 'Missing sourceId, laboratoryId, parameter, or value.' });
+      continue;
+    }
+
+    const sourceExists = await WaterSource.findOne({ sourceId }).select('_id');
+    if (!sourceExists) {
+      rejectedCount++;
+      errors.push({ row: i + 1, sourceId, reason: `WaterSource ${sourceId} not found (aggregate stats cannot be linked without verified sourceId).` });
+      continue;
+    }
+
+    const testId = String(r.testId || '').trim() || `TST-${sourceId}-${String(i + 1).padStart(4, '0')}`;
+    const existing = await TestRecord.findOne({ testId }).select('_id');
+    if (existing) {
+      duplicatesSkipped++;
+      continue;
+    }
+
+    const collectionDate = r.collectionDate || r.sampleDate ? new Date(r.collectionDate || r.sampleDate) : new Date();
+    if (Number.isNaN(collectionDate.getTime())) {
+      rejectedCount++;
+      errors.push({ row: i + 1, sourceId, reason: 'Invalid collectionDate / sampleDate.' });
+      continue;
+    }
+
+    const numericValue = Number.isFinite(Number(value)) ? Number(value) : null;
+    await TestRecord.create({
+      testId,
+      sourceId,
+      sampleId: String(r.sampleId || '').trim(),
+      laboratoryId,
+      collectionDate,
+      analysisDate: r.analysisDate || r.testingDate ? new Date(r.analysisDate || r.testingDate) : null,
+      originalReportId: String(r.originalReportId || '').trim(),
+      originalSource: String(r.originalSource || sourceUrl || datasetName).trim(),
+      verificationStatus: 'pending',
+      submittedBy: req.session.user.id,
+      measurements: [
+        {
+          parameterCode: parameter.toUpperCase().replace(/[^A-Z0-9]+/g, '_'),
+          parameter,
+          originalValue: value,
+          numericValue,
+          originalUnit: unit || 'unit',
+          normalisedValue: numericValue,
+          normalisedUnit: unit || 'unit',
+        },
+      ],
+    });
+    importedCount++;
+  }
+
+  await recordAuditLog({
+    actorId: req.session.user.id,
+    action: 'manual_import_tests',
+    entityType: 'TestRecord',
+    entityId: 'TESTS_MANUAL_IMPORT',
+    changeSummary: `Imported ${importedCount} source test records (${duplicatesSkipped} duplicates, ${rejectedCount} rejected)`,
+    requestId: req.requestId,
+  });
+
+  res.status(201).json({
+    data: { importedCount, duplicatesSkipped, rejectedCount, missingCoordinatesCount: 0, errors },
   });
 });
 

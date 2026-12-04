@@ -44,6 +44,14 @@ export function WaterMap({
   const [tileRetryKey, setTileRetryKey] = useState(0);
   const errorCountRef = useRef(0);
 
+  const MAX_SIMULTANEOUS_STATION_MARKERS = 600;
+  const visibleStations = useMemo(() => {
+    if (selectedDistrict || monitoringStations.length <= MAX_SIMULTANEOUS_STATION_MARKERS) {
+      return monitoringStations;
+    }
+    return monitoringStations.slice(0, MAX_SIMULTANEOUS_STATION_MARKERS);
+  }, [monitoringStations, selectedDistrict]);
+  const stationsCapped = visibleStations.length < monitoringStations.length;
   const validBoundaries = useMemo(() => {
     return isValidGeoJsonFeatureCollection(boundaries) ? boundaries : null;
   }, [boundaries]);
@@ -139,7 +147,7 @@ export function WaterMap({
             ))}
 
           {layers?.monitoringStations?.visible &&
-            monitoringStations.map((station) => (
+            visibleStations.map((station) => (
               <MonitoringStationMarker
                 key={station.stationId}
                 station={station}
@@ -156,6 +164,14 @@ export function WaterMap({
               />
             ))}
         </MapContainer>
+
+        {stationsCapped && (
+          <div className="pointer-events-none absolute bottom-8 left-3 right-3 z-[400] flex justify-center sm:right-auto">
+            <div className="rounded-[8px] border border-[#F5A000] bg-white/95 px-3 py-1.5 text-[11px] font-semibold text-[#702900] shadow-xs">
+              Showing {visibleStations.length} of {monitoringStations.length} stations — filter by district to view all stations in a district.
+            </div>
+          </div>
+        )}
 
         {!hasAnyVisibleFeatures && (
           <div className="pointer-events-none absolute bottom-8 left-3 right-3 z-[400] flex justify-center sm:right-auto">

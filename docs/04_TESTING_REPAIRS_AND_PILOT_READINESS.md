@@ -16,8 +16,8 @@
 
 - **Bengali Localization (`translations.js`):** **`208 / 208`** EN/BN translation keys (`0` missing, `0` `\uFFFD` broken Unicode), `@fontsource/noto-sans-bengali` (`5.3.0`) bundled locally (`woff`/`woff2`), and technical units (`mg/L`, `μS/cm`) preserved.
 - **Design System & WCAG 2.2 AA Contrast:** `#FFFFFF`, `#D95A00`, `#F5A000`, `#702900`, `#F7E5D2` (`#702900` on `#FFFFFF` = `10.47:1`, `#702900` on `#F7E5D2` = `8.52:1`, `#702900` on `#F5A000` = `4.94:1`, bold `#FFFFFF` on `#D95A00` = `3.88:1`).
-- **Smooth Motion & Responsive Controls:** `scroll-behavior: smooth`, `scroll-padding-top: 84px`, `IntersectionObserver` `.ws-reveal`, `ScrollProgressBar`, `BackToTopButton`, mobile drawer body scroll lock, `prefers-reduced-motion: reduce`, `overflow-x: clip`, `overflow-x: auto` tables, and `44px` button touch targets.
-- **PWA & Offline (`vite-plugin-pwa`):** `dist/sw.js` generated with **`51` precached entries** (`765.32 KiB`); `NetworkOnly` enforced on `/api/v1/auth`, `/api/v1/admin`, `/api/v1/reports`, `/api/v1/public/community-reports`, and `/api/v1/public/testing-requests`.
+- **Smooth Motion & Responsive Controls:** `scroll-behavior: smooth`, `scroll-padding-top: 84px`, `IntersectionObserver` `.ws-reveal`, `ScrollProgressBar`, `BackToTopButton`, `.ws-page-enter` route transitions (`200ms cubic-bezier(0.22, 1, 0.36, 1)`), `ws-mobile-drawer` slide/fade animation in `AdminLayout.jsx`, mobile drawer body scroll lock, `prefers-reduced-motion: reduce`, `overflow-x: clip`, `overflow-x: auto` tables, and `44px` button touch targets.
+- **PWA & Offline (`vite-plugin-pwa`):** `dist/sw.js` generated with **`55` precached entries** (`792.64 KiB`); `NetworkOnly` enforced on `/api/v1/auth`, `/api/v1/admin`, `/api/v1/reports`, `/api/v1/public/community-reports`, and `/api/v1/public/testing-requests`.
 
 ---
 
@@ -25,11 +25,11 @@
 
 | Check | Result |
 |---|---|
-| **Backend Tests (`cd backend; npm test`)** | **`19 / 19` passed** (`0` failed, `0` skipped) |
-| **Frontend Tests (`cd frontend; node --test tests/frontend.test.js`)** | **`2 / 2` passed** |
+| **Backend Tests (`cd backend; npm test`)** | **`19 / 19` passed** (`0` failed, `0` skipped, `5814.56ms`) |
+| **Frontend Tests (`cd frontend; node --test tests/frontend.test.js`)** | **`2 / 2` passed** (`0` failed) |
 | **Frontend Lint (`cd frontend; npm run lint`)** | **`0` errors**, **`13` existing warnings** (`react(set-state-in-effect)`) |
-| **Production Build (`cd frontend; npm run build`)** | **Successful** (`0` errors, `1.02s`, `51` PWA precached entries) |
-| **Live API Checks (`WaterSafe_Connect`)** | `/api/v1/health/ready`, `/sources`, `/groundwater/stations`, `/laboratories`, `/standards`, `/public/official-resources`, `/auth/login`, `/admin/overview` returned `200 OK` |
+| **Production Build (`cd frontend; npm run build`)** | **Successful** (`0` errors, `796ms`, `55` PWA precached entries, `798.57 KiB`) |
+| **Live API Checks (`watersafe_connect` via Vite `/api/v1`)** | `labs=374`, `gwTotal=3745` (`11462` observations), `sources=943`, `standards=11`, `resources=4` (`users: 1`) |
 | **Live Headless Chrome (`320px–1440px` & Lighthouse)** | **Not tested** on this host (`DevToolsActivePort` not enabled) |
 
 ---
@@ -41,12 +41,16 @@
 3. **P0 — Production Hygiene:** Created root `.gitignore` and gated `SHOW_DEMO_LOGIN` in `LoginPage.jsx`.
 4. **P1 — Fixed `demoUsers.js` Seed Target:** Updated `backend/src/seeds/demoUsers.js` to use `validateEnvironment()` + `connectDatabase()` so `demo-admin@watersafe.local` (`users: 1`) seeds into `WaterSafe_Connect`.
 5. **P1 — Connected Real Datasets, Preview Import & Dashboard Counts:** Imported `3,745` CGWB/NWIC stations (`11,462` observations) and `216` WB PHED labs (`22` NABL, `194` Recognized; `locationStatus: LOCATION_UNVERIFIED` since `maps.wbphed.gov.in/laboratory/internal/get_labpoints.php` returned `"Server not connect"`); added `sourceStatusSummary` (NABL/PHED/testing-history/verification counts), file-upload + row-preview manual CSV/JSON import (`POST /api/v1/admin/import/sources`), and `LaboratoryMarker` status badges.
+6. **P1 — Step 13 Map Performance, Full Lab Discovery & Smooth UI Transitions:**
+   - Capped simultaneous uncapped map station markers in `WaterMap.jsx` (`MAX_SIMULTANEOUS_STATION_MARKERS = 600`) with a non-intrusive notice banner when no district filter is active, preventing `3,745` simultaneous DOM `divIcon` renders on mobile while showing full district stations when filtered.
+   - Increased `listPublicLaboratories` pagination cap in `backend/src/controllers/labAndTestController.js` (`parsePagination(req.query, 250, 50)`) and requested `limit: 250` in `frontend/src/pages/LaboratoriesPage.jsx` so all `216` live laboratories load cleanly.
+   - Added `.ws-page-enter` route transition in `Layout.jsx` (`index.css`, respecting `prefers-reduced-motion: reduce`) and `ws-mobile-drawer` slide/fade animation in `AdminLayout.jsx`.
 
 ---
 
 ## 4. Outstanding Defects, Advisories & Deployment Limitations
 
-1. **PHED Public Water Sources Unconnected (`watersources: 0`):** `analytics.wbphed.gov.in` (self-signed SSL) and `wqdash.wbphed.gov.in` (timeout) lack open public APIs.
+1. **Missing Official GPS Coordinates (`laboratories: 374`, `watersources: 943`) & Login-Gated Source Test Results:** Neither JJM `location_lab`, PHED `nabl-laboratory-list`, nor PHED `source-list.php` publishes numeric lat/lng (`web_gis` `get_labpoints.php` returns `null` / `"Server not connect"`), and `water_quality_result.php` requires PHED staff login. All records without coordinates remain `LOCATION_UNVERIFIED`.
 2. **Live Responsive Browser & Lighthouse Audits Outstanding:** Execute on a host with Chrome debugging enabled.
 3. **Dependency Advisories (`npm audit`):** `1` high in `backend/` (`zod`); `3` in `frontend/` (`@rollup/plugin-terser` moderate, `workbox-build` moderate, `serialize-javascript` high).
 

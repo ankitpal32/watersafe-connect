@@ -351,6 +351,18 @@ export const waterSafeApi = {
       body: JSON.stringify(payload),
     });
   },
+  adminImportLaboratories(payload) {
+    return apiRequest('/admin/import/laboratories', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+  adminImportTests(payload) {
+    return apiRequest('/admin/import/tests', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
   getAdminAnalytics() {
     return apiRequest('/admin/analytics');
   },

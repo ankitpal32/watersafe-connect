@@ -9,7 +9,7 @@ import {
 import { parsePagination } from '../utils/pagination.js';
 
 export const listPublicSources = asyncHandler(async (req, res) => {
-  const { page, limit, skip } = parsePagination(req.query, 100, 20);
+  const { page, limit, skip } = parsePagination(req.query, 1000, 50);
   const filter = { identityVerificationStatus: 'verified' };
 
   if (req.query.district) {

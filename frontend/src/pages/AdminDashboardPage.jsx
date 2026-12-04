@@ -57,10 +57,12 @@ export function AdminDashboardPage() {
   });
 
   // Manual CSV/JSON import state
+  const [importTarget, setImportTarget] = useState('sources');
   const [importText, setImportText] = useState('');
   const [importDatasetName, setImportDatasetName] = useState('WB PHED Manual Source Import');
-  const [importSourceUrl, setImportSourceUrl] = useState('https://analytics.wbphed.gov.in/');
+  const [importSourceUrl, setImportSourceUrl] = useState('https://maps.wbphed.gov.in/wqmis/source-list.php');
   const [importYear, setImportYear] = useState('2026');
+  const [importRecordOrigin, setImportRecordOrigin] = useState('phed_wqmis');
   const [importPreviewRows, setImportPreviewRows] = useState(null);
   const [importReport, setImportReport] = useState(null);
 
@@ -79,7 +81,7 @@ export function AdminDashboardPage() {
         waterSafeApi.getAdminSystemHealth(),
         waterSafeApi.adminListSources(),
         waterSafeApi.adminListSourceRequests(),
-        waterSafeApi.adminListLaboratories({ limit: 250 }),
+        waterSafeApi.adminListLaboratories({ limit: 500 }),
         waterSafeApi.listStandards(),
         waterSafeApi.adminListDataSources(),
         waterSafeApi.adminListAuditLogs(),
@@ -248,19 +250,38 @@ export function AdminDashboardPage() {
     setImportReport(null);
     try {
       const rows = importPreviewRows || parseImportRows();
-      const res = await waterSafeApi.adminImportPublicSources({
+      const payload = {
         rows,
         datasetName: importDatasetName,
         sourceUrl: importSourceUrl,
         datasetYear: importYear,
-      });
+        recordOrigin: importRecordOrigin,
+      };
+      const res =
+        importTarget === 'laboratories'
+          ? await waterSafeApi.adminImportLaboratories(payload)
+          : importTarget === 'tests'
+            ? await waterSafeApi.adminImportTests(payload)
+            : await waterSafeApi.adminImportPublicSources(payload);
       setImportReport(res.data);
       setImportPreviewRows(null);
-      setActionMessage(`Import finished: ${res.data.importedCount} imported.`);
+      setActionMessage(`Import (${importTarget}) finished: ${res.data.importedCount} imported.`);
       await loadDashboardData();
     } catch (err) {
       setError(err.message || 'Import failed.');
     }
+  };
+
+  const handleDownloadImportErrors = () => {
+    if (!importReport?.errors?.length) return;
+    const csvLines = ['row,id,reason', ...importReport.errors.map((e) => `${e.row},"${e.sourceId || e.laboratoryId || ''}","${String(e.reason || '').replace(/"/g, '""')}"`)];
+    const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `watersafe-${importTarget}-import-errors.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
   };
 
   const tabTitles = {
@@ -351,10 +372,16 @@ export function AdminDashboardPage() {
                       </div>
                       <p className="text-[#702900]">Total records: <strong className="font-mono">{info.connectedRecords}</strong> • Imported: <strong className="font-mono">{info.importedRecords}</strong></p>
                       {'nablAccredited' in info && (
-                        <p className="text-[#702900]/85">NABL-accredited: <strong>{info.nablAccredited}</strong> • PHED-recognized: <strong>{info.phedRecognized}</strong></p>
+                        <>
+                          <p className="text-[#702900]/85">PHED-managed: <strong>{info.phedManaged ?? 0}</strong> • NGO-managed: <strong>{info.ngoManaged ?? 0}</strong></p>
+                          <p className="text-[#702900]/85">NABL-accredited: <strong>{info.nablAccredited}</strong> • Govt-recognized: <strong>{info.phedRecognized}</strong></p>
+                        </>
                       )}
                       {'withTestingHistory' in info && (
-                        <p className="text-[#702900]/85">With history: <strong>{info.withTestingHistory}</strong> • Awaiting verification: <strong>{info.awaitingVerification}</strong></p>
+                        <>
+                          <p className="text-[#702900]/85">Official PHED: <strong>{info.officialPhedRecords ?? 0}</strong> • Other documented: <strong>{info.otherDocumentedRecords ?? 0}</strong></p>
+                          <p className="text-[#702900]/85">With history: <strong>{info.withTestingHistory}</strong> • Awaiting verification: <strong>{info.awaitingVerification}</strong></p>
+                        </>
                       )}
                       <p className="text-[#702900]/80">
                         Verified GPS: {info.withVerifiedCoordinates ?? (info.connectedRecords - info.missingCoordinates)} • Missing GPS: {info.missingCoordinates} • Failed: {info.failedImports}
@@ -614,14 +641,44 @@ export function AdminDashboardPage() {
           {activeTab === 'datasets' && (
             <div className="space-y-6">
               <form onSubmit={handleImportPublicSources} className="ws-card p-5 space-y-3">
-                <h2 className="text-sm font-bold text-[#702900]">Manual CSV / JSON Public Source Import (Admin-Controlled)</h2>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <h2 className="text-sm font-bold text-[#702900]">Admin-Controlled CSV / JSON Dataset Import</h2>
+                  <select
+                    aria-label="Import dataset type"
+                    value={importTarget}
+                    onChange={(e) => {
+                      setImportTarget(e.target.value);
+                      setImportPreviewRows(null);
+                      setImportReport(null);
+                    }}
+                    className="rounded-[10px] border border-[#F7E5D2] bg-white px-3 py-1.5 text-xs font-semibold text-[#702900]"
+                  >
+                    <option value="sources">Public Drinking-Water Sources</option>
+                    <option value="laboratories">Water-Testing Laboratories</option>
+                    <option value="tests">Source Testing Observations</option>
+                  </select>
+                </div>
                 <p className="text-xs text-[#702900]/80">
-                  Columns: <span className="font-mono">sourceId,district,block,panchayat,village,sourceType,sourceSite,latitude,longitude</span>. Missing coordinates are preserved as unavailable (never invented).
+                  {importTarget === 'laboratories' ? (
+                    <>Columns: <span className="font-mono">laboratoryId,name,district,address,phedManagementCategory,recognitionType,certificateNumber,accreditedParameters,latitude,longitude</span>.</>
+                  ) : importTarget === 'tests' ? (
+                    <>Columns: <span className="font-mono">testId,sourceId,sampleId,laboratoryId,collectionDate,parameter,value,unit,originalReportId</span>. Must match an existing verified <span className="font-mono">sourceId</span>.</>
+                  ) : (
+                    <>Columns: <span className="font-mono">sourceId,district,block,gramPanchayat,village,sourceType,sourceSite,operationalStatus,latitude,longitude</span>. Missing coordinates are preserved as unavailable.</>
+                  )}
                 </p>
-                <div className="grid gap-3 sm:grid-cols-3">
+                <div className="grid gap-3 sm:grid-cols-4">
                   <input value={importDatasetName} onChange={(e) => setImportDatasetName(e.target.value)} placeholder="Dataset Name" className="rounded-[10px] border border-[#F7E5D2] px-3 py-2 text-xs text-[#702900]" />
                   <input value={importSourceUrl} onChange={(e) => setImportSourceUrl(e.target.value)} placeholder="Official Source URL" className="rounded-[10px] border border-[#F7E5D2] px-3 py-2 text-xs text-[#702900]" />
                   <input value={importYear} onChange={(e) => setImportYear(e.target.value)} placeholder="Dataset Year" className="rounded-[10px] border border-[#F7E5D2] px-3 py-2 text-xs text-[#702900]" />
+                  {importTarget === 'sources' && (
+                    <select value={importRecordOrigin} onChange={(e) => setImportRecordOrigin(e.target.value)} className="rounded-[10px] border border-[#F7E5D2] bg-white px-3 py-2 text-xs text-[#702900]">
+                      <option value="phed_wqmis">PHED WQMIS Record</option>
+                      <option value="phed_web_gis">Official PHED GIS Record</option>
+                      <option value="phed_source_booklet">PHED Source Booklet</option>
+                      <option value="admin_registered">Admin-Registered</option>
+                    </select>
+                  )}
                 </div>
                 <input type="file" accept=".csv,.json,text/csv,application/json" onChange={handleImportFile} className="text-xs text-[#702900]" />
                 <textarea rows={4} required value={importText} onChange={(e) => { setImportText(e.target.value); setImportPreviewRows(null); }} placeholder="Paste CSV (with header row) or JSON array here..." className="w-full rounded-[10px] border border-[#F7E5D2] p-3 font-mono text-xs text-[#702900]" />
@@ -629,8 +686,13 @@ export function AdminDashboardPage() {
                   <SecondaryButton type="button" onClick={handlePreviewImport} className="text-xs">Preview Rows</SecondaryButton>
                   <PrimaryButton type="submit" className="text-xs">
                     <Upload className="h-3.5 w-3.5" aria-hidden="true" />
-                    Confirm &amp; Import Sources
+                    Confirm &amp; Import
                   </PrimaryButton>
+                  {importReport?.errors?.length > 0 && (
+                    <SecondaryButton type="button" onClick={handleDownloadImportErrors} className="text-xs">
+                      Download Rejected CSV ({importReport.errors.length})
+                    </SecondaryButton>
+                  )}
                 </div>
                 {importPreviewRows && (
                   <div className="rounded-[8px] border border-[#F7E5D2] bg-[#F7E5D2]/40 p-3 text-xs text-[#702900] space-y-1">

@@ -18,8 +18,8 @@
 | Category | Collection(s) | Live Count | Status |
 |---|---|---|---|
 | **CGWB / NWIC Monitoring Stations** | `groundwaterstations`, `groundwaterobservations` | **`3,745` stations / `11,462` observations** | **Connected** |
-| **Water-Testing Laboratories** | `laboratories` | **`216`** (**`22`** NABL-accredited, **`194`** government-recognized) | **Connected (No GPS)** |
-| **Public Drinking-Water Sources** | `watersources` | **`0`** | **Source not connected** |
+| **Water-Testing Laboratories** | `laboratories` | **`374`** (**`22`** NABL-accredited, **`352`** government-recognized; `83` reconciled with JJM WQMIS + `158` new JJM labs) | **Connected (No GPS)** |
+| **Public Drinking-Water Sources** | `watersources` | **`943`** (WB PHED WQMIS `source-list.php` across Nadia & Uttar Dinajpur blocks) | **Connected (No GPS)** |
 | **Water-Quality Standards** | `waterqualitystandards` | **`11`** (BIS IS 10500:2012 Amd 1 & WHO) | **Seeded** |
 | **Official Resources** | `officialresources` | **`4`** (JJM WQMIS, JJM Manual, BIS, NABL) | **Seeded** |
 
@@ -44,18 +44,22 @@
 ## 3. WB PHED Drinking-Water Records & API Availability
 
 - **Portals Investigated:**
-  - `https://analytics.wbphed.gov.in/` -> `URLError: SSL: CERTIFICATE_VERIFY_FAILED (self-signed certificate in certificate chain)`.
-  - `https://wqdash.wbphed.gov.in/routine/graphical` -> `TimeoutError: The read operation timed out`.
-- **Result:** Neither portal exposes an accessible public CSV/JSON API. **`0`** `WaterSource` records are imported (`Source not connected`).
-- **Admin Import Workflow:** Implemented `POST /api/v1/admin/import/sources` and the **CGWB & Data Sources** import form in `AdminDashboardPage.jsx`, validating `district`, `sourceId`, duplicate IDs, and optional `latitude`/`longitude` without inventing GPS coordinates.
+  - `https://maps.wbphed.gov.in/wqmis/source-list.php` (`200 OK`): Publicly accessible per-district and per-block source listing (`district=336` Nadia: `18` blocks; `district=330` Uttar Dinajpur: `9` blocks) with genuine `Source ID`, `District`, `Block`, `Panchayat`, `Village`, `Habitation`, `Nearest Location`, `Source Site`, `Scheme`, `Working Status`, and `Source Category`.
+  - `https://maps.wbphed.gov.in/wqmis/water_quality_result.php`: Redirects to **"Water Quality Login"** (individual source lab test results require PHED staff authentication; not bypassed).
+  - `https://maps.wbphed.gov.in/web_gis/`: `internal/get_labpoints.php` and `internal/get_arsenic_points.php` return `null` / empty.
+  - `https://wqdash.wbphed.gov.in/routine/graphical`: Timed out (`AbortError`).
+- **Imported (`importPhedSources.js`):** **`943`** unique `WaterSource` records (`recordOrigin: 'phed_wqmis'`, `identityVerificationStatus: 'verified'`, `0` rejected, `943` missing GPS coordinates because `source-list.php` omits lat/lng, `0` with testing history).
+- **Admin Import Workflow:** Implemented `POST /api/v1/admin/import/sources`, `POST /api/v1/admin/import/laboratories`, and `POST /api/v1/admin/import/tests` plus separate CSV/JSON import workflows in `AdminDashboardPage.jsx` with row preview, duplicate detection, coordinate validation, and rejected-row CSV download.
 
 ---
 
-## 4. WB PHED & NABL Laboratory Directory
+## 4. WB PHED & NABL & JJM WQMIS Laboratory Directory
 
-- **Source URL:** `https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list` (`200 OK`) & official export `https://maps.wbphed.gov.in/house_hold-2020/public_controllers/getlabnabldownload?` (`13,879` bytes `.xlsx`, SHA-256 `184fa7123603a987b583e3737d8b62fce3d0fc705a70e792457372cbca6bfda9`). Secondary NABL site: `https://nabl-india.org/`.
-- **PHED Laboratory Map Investigation (`https://maps.wbphed.gov.in/laboratory/`):** HTML page loads (`200 OK`, OpenLayers `poilab`), but its backend data endpoints (`internal/get_labpoints.php`, `internal/get_popup_info_lab.php`) currently return `"Server not connect"` and `internal/get_laboratory.php` returns an empty `<option>` list.
-- **Imported (`importPhedLabs.js`):** **`216`** `Laboratory` records (**`22`** `nabl_accredited`, **`194`** `government_recognition` — strictly distinguished). All `216` omit `location.coordinates` and are marked `locationStatus: LOCATION_UNVERIFIED`.
+- **Official Sources Connected:**
+  - **WB PHED NABL/Recognition Directory:** `https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list` (`216` labs: `22` `nabl_accredited`, `194` `government_recognition`).
+  - **JJM WQMIS (`https://ejalshakti.gov.in/WQMIS/Main/location_lab` & `/WQMIS/Main/labpara_sample_list`):** Discovered **`241`** West Bengal laboratories with full addresses, PIN codes, management types (`227` `GOVT`, `12` `WTP`, `2` other), decrypted JJM `jjmLabId` & `jjmDistrictId`, and tested parameter lists (`37` parameter lists fetched within timeout).
+- **PHED Laboratory Map Investigation (`https://maps.wbphed.gov.in/laboratory/`):** Backend endpoints (`internal/get_labpoints.php`) return `"Server not connect"`.
+- **Reconciled (`reconcileJjmLabs.js`):** Reused **`83`** existing WB PHED records, imported **`158`** new JJM WQMIS laboratories (`0` duplicates), preserving all `22` NABL-accredited statuses (`374` total laboratories; all `374` marked `LOCATION_UNVERIFIED` because neither directory publishes numeric coordinates).
 
 ---
 

@@ -1,5 +1,6 @@
 import { AlertTriangle, FlaskConical, Loader2, RefreshCw, Search } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
+import { Link } from 'react-router';
 import { Disclaimer } from '../components/common/Disclaimer';
 import { EmptyState } from '../components/common/EmptyState';
 import { Container } from '../components/ui/Container';
@@ -14,6 +15,8 @@ export function LaboratoriesPage() {
   const { language, t } = useLanguage();
   const [query, setQuery] = useState('');
   const [district, setDistrict] = useState('');
+  const [recognitionType, setRecognitionType] = useState('');
+  const [management, setManagement] = useState('');
   const [labs, setLabs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [apiError, setApiError] = useState(null);
@@ -24,7 +27,13 @@ export function LaboratoriesPage() {
     setLoading(true);
     setApiError(null);
     try {
-      const res = await waterSafeApi.listLaboratories({ q: query, district });
+      const res = await waterSafeApi.listLaboratories({
+        q: query,
+        district,
+        recognitionType,
+        management,
+        limit: 500,
+      });
       setLabs(res.data || []);
     } catch (err) {
       setApiError(err);
@@ -32,7 +41,7 @@ export function LaboratoriesPage() {
     } finally {
       setLoading(false);
     }
-  }, [query, district]);
+  }, [query, district, recognitionType, management]);
 
   useEffect(() => {
     loadLabs();
@@ -51,7 +60,7 @@ export function LaboratoriesPage() {
         </div>
 
         <div className="rounded-lg border border-[#F7E5D2] bg-white p-5 shadow-xs">
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div>
               <label
                 htmlFor="lab-search"
@@ -96,14 +105,54 @@ export function LaboratoriesPage() {
                 ))}
               </select>
             </div>
+
+            <div>
+              <label
+                htmlFor="lab-recognition"
+                className="block text-xs font-semibold uppercase tracking-wide text-[#702900]"
+              >
+                Accreditation / Recognition
+              </label>
+              <select
+                id="lab-recognition"
+                value={recognitionType}
+                onChange={(e) => setRecognitionType(e.target.value)}
+                className="mt-1.5 w-full rounded-md border border-[#F7E5D2] bg-white px-3.5 py-2.5 text-sm text-[#702900] focus:border-[#D95A00] focus:outline-none"
+              >
+                <option value="">All Statuses</option>
+                <option value="nabl_accredited">NABL Accredited</option>
+                <option value="government_recognition">PHED / Govt Recognized</option>
+              </select>
+            </div>
+
+            <div>
+              <label
+                htmlFor="lab-management"
+                className="block text-xs font-semibold uppercase tracking-wide text-[#702900]"
+              >
+                Management
+              </label>
+              <select
+                id="lab-management"
+                value={management}
+                onChange={(e) => setManagement(e.target.value)}
+                className="mt-1.5 w-full rounded-md border border-[#F7E5D2] bg-white px-3.5 py-2.5 text-sm text-[#702900] focus:border-[#D95A00] focus:outline-none"
+              >
+                <option value="">All (PHED / NGO)</option>
+                <option value="phed">PHED / Government</option>
+                <option value="ngo">NGO-Managed</option>
+              </select>
+            </div>
           </div>
 
-          {(query || district) && (
+          {(query || district || recognitionType || management) && (
             <div className="mt-4 flex justify-end">
               <SecondaryButton
                 onClick={() => {
                   setQuery('');
                   setDistrict('');
+                  setRecognitionType('');
+                  setManagement('');
                 }}
                 className="px-3.5 py-1.5 text-xs"
               >
@@ -137,19 +186,35 @@ export function LaboratoriesPage() {
             </div>
           </div>
         ) : labs.length > 0 ? (
-          <div className="grid gap-4 md:grid-cols-2">
-            {labs.map((lab) => (
-              <div key={lab.laboratoryId} className="rounded-lg border border-[#F7E5D2] bg-white p-5 shadow-xs space-y-2">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs font-bold text-[#702900]">{lab.laboratoryId}</span>
-                  <span className="rounded bg-[#F7E5D2]/50 px-2 py-0.5 text-[11px] font-semibold text-[#702900] border border-[#F7E5D2]">
-                    {lab.laboratoryType}
-                  </span>
+          <div className="space-y-3">
+            <p className="text-xs font-semibold text-[#702900]/80">
+              Showing <strong className="font-mono">{labs.length}</strong> official laboratories
+            </p>
+            <div className="grid gap-4 md:grid-cols-2">
+              {labs.map((lab) => (
+                <div key={lab.laboratoryId} className="rounded-lg border border-[#F7E5D2] bg-white p-5 shadow-xs space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-mono text-xs font-bold text-[#702900]">{lab.laboratoryId}</span>
+                    <div className="flex flex-wrap gap-1.5">
+                      <span className="rounded bg-[#F5A000] px-2 py-0.5 text-[11px] font-bold text-[#702900]">
+                        {lab.accreditation?.recognitionType === 'nabl_accredited' ? 'NABL Accredited' : 'PHED / Govt Recognized'}
+                      </span>
+                      <span className="rounded bg-[#F7E5D2]/60 px-2 py-0.5 text-[11px] font-semibold text-[#702900] border border-[#F7E5D2]">
+                        {lab.locationStatus || 'LOCATION_UNVERIFIED'}
+                      </span>
+                    </div>
+                  </div>
+                  <h2 className="text-base font-semibold text-[#702900]">{lab.name}</h2>
+                  <p className="text-xs text-[#702900]/80">{lab.address || lab.district}</p>
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-[#702900]/75">
+                    <span>{lab.phedManagementCategory || lab.laboratoryType}{lab.parameterCount ? ` • ${lab.parameterCount} parameters` : ''}</span>
+                    <Link to={`/laboratories/${encodeURIComponent(lab.laboratoryId)}`} className="font-bold text-[#702900] underline">
+                      View Details →
+                    </Link>
+                  </div>
                 </div>
-                <h2 className="text-base font-semibold text-[#702900]">{lab.name}</h2>
-                <p className="text-xs text-[#702900]/80">{lab.address || lab.district}</p>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         ) : (
           <EmptyState

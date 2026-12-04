@@ -18,6 +18,7 @@ export function SourcesPage() {
   const [viewMode, setViewMode] = useState('map');
 
   const [sources, setSources] = useState([]);
+  const [totalSources, setTotalSources] = useState(0);
   const [loading, setLoading] = useState(false);
   const [apiError, setApiError] = useState(null);
 
@@ -32,8 +33,9 @@ export function SourcesPage() {
     setLoading(true);
     setApiError(null);
     try {
-      const res = await waterSafeApi.listSources({ q, district, village: location });
+      const res = await waterSafeApi.listSources({ q, district, village: location, limit: 100 });
       setSources(res.data || []);
+      setTotalSources(res.pagination?.total ?? (res.data || []).length);
     } catch (err) {
       setApiError(err);
       setSources([]);
@@ -154,29 +156,39 @@ export function SourcesPage() {
                 </div>
               </div>
             ) : sources.length > 0 ? (
-              <div className="grid gap-4 md:grid-cols-2">
-                {sources.map((src) => (
-                  <div key={src.sourceId} className="rounded-lg border border-[#F7E5D2] bg-white p-5 shadow-xs space-y-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-bold text-[#702900]">{src.sourceId}</span>
-                      <span className="rounded bg-[#F7E5D2] px-2 py-0.5 text-[11px] font-semibold text-[#702900] border border-[#F5A000]">
-                        Verified Source
-                      </span>
+              <div className="space-y-3">
+                <p className="text-xs font-semibold text-[#702900]/80">
+                  Showing <strong className="font-mono">{sources.length}</strong> of <strong className="font-mono">{totalSources}</strong> verified public drinking-water sources
+                </p>
+                <div className="grid gap-4 md:grid-cols-2">
+                  {sources.map((src) => (
+                    <div key={src.sourceId} className="rounded-lg border border-[#F7E5D2] bg-white p-5 shadow-xs space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-mono text-xs font-bold text-[#702900]">{src.sourceId}</span>
+                        <div className="flex flex-wrap gap-1.5">
+                          <span className="rounded bg-[#F7E5D2] px-2 py-0.5 text-[11px] font-semibold text-[#702900] border border-[#F5A000]">
+                            {src.recordOrigin === 'phed_wqmis' ? 'PHED WQMIS' : 'OFFICIAL RECORD'}
+                          </span>
+                          <span className="rounded bg-[#F7E5D2]/50 px-2 py-0.5 text-[11px] font-semibold text-[#702900] border border-[#F7E5D2]">
+                            {src.location?.coordinates?.length === 2 ? 'LOCATION_VERIFIED' : 'LOCATION_UNVERIFIED'}
+                          </span>
+                        </div>
+                      </div>
+                      <h2 className="text-base font-semibold text-[#702900]">{src.sourceName}</h2>
+                      <p className="text-xs text-[#702900]/80">
+                        {[src.village, src.block, src.district].filter(Boolean).join(', ')} • {src.sourceType}
+                      </p>
+                      <div className="pt-2">
+                        <Link
+                          to={`/sources/${encodeURIComponent(src.sourceId)}`}
+                          className="text-xs font-semibold text-[#702900] hover:text-[#702900]"
+                        >
+                          View Source Record &amp; Testing History →
+                        </Link>
+                      </div>
                     </div>
-                    <h2 className="text-base font-semibold text-[#702900]">{src.sourceName}</h2>
-                    <p className="text-xs text-[#702900]/80">
-                      {[src.village, src.block, src.district].filter(Boolean).join(', ')} • {src.sourceType}
-                    </p>
-                    <div className="pt-2">
-                      <Link
-                        to={`/sources/${encodeURIComponent(src.sourceId)}`}
-                        className="text-xs font-semibold text-[#702900] hover:text-[#702900]"
-                      >
-                        View Source Record &amp; Testing History →
-                      </Link>
-                    </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             ) : (
               <EmptyState

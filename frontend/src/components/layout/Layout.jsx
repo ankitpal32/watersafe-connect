@@ -1,3 +1,4 @@
+import { useLocation } from 'react-router';
 import { useLanguage } from '../../hooks/useLanguage';
 import { BackToTopButton } from '../common/BackToTopButton';
 import { ConnectionStatusBanner } from '../common/ConnectionStatusBanner';
@@ -7,6 +8,7 @@ import { Header } from './Header';
 
 export function Layout({ children }) {
   const { t } = useLanguage();
+  const { pathname } = useLocation();
 
   return (
     <div className="flex min-h-screen flex-col bg-white text-[#702900]">
@@ -20,7 +22,9 @@ export function Layout({ children }) {
       <Header />
       <ConnectionStatusBanner />
       <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
-        {children}
+        <div key={pathname} className="ws-page-enter">
+          {children}
+        </div>
       </main>
       <Footer />
       <BackToTopButton />

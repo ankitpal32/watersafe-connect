@@ -171,7 +171,7 @@ export function AdminLayout({ title, subtitle, actions, children }) {
               onClick={() => setSidebarOpen(false)}
               aria-hidden="true"
             />
-            <aside className="relative z-10 h-full w-72 max-w-[85vw] overflow-y-auto border-r border-[#F7E5D2] bg-white shadow-xl">
+            <aside className="ws-mobile-drawer relative z-10 h-full w-72 max-w-[85vw] overflow-y-auto border-r border-[#F7E5D2] bg-white shadow-xl">
               <div className="flex items-center justify-between border-b border-[#F7E5D2] px-4 py-3">
                 <span className="text-sm font-bold text-[#702900]">
                   {language === 'bn' ? 'প্রশাসন মেনু' : 'Admin Menu'}

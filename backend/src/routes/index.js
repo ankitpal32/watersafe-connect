@@ -6,7 +6,9 @@ import {
   adminCreateTestRecord,
   adminListAuditLogs,
   adminListDataSources,
+  adminImportLaboratories,
   adminImportPublicSources,
+  adminImportTests,
   adminListFollowUps,
   getAdminAnalytics,
   adminListUsers,
@@ -264,7 +266,9 @@ router.get('/admin/source-requests', requireRoles('ADMIN', 'VERIFIER'), adminLis
 router.patch('/admin/source-requests/:requestId', requireRoles('ADMIN', 'VERIFIER'), adminModerateSourceRequest);
 
 router.get('/admin/data-sources', requireRoles('ADMIN', 'VERIFIER'), adminListDataSources);
+router.post('/admin/import/laboratories', requireRoles('ADMIN'), adminImportLaboratories);
 router.post('/admin/import/sources', requireRoles('ADMIN'), adminImportPublicSources);
+router.post('/admin/import/tests', requireRoles('ADMIN'), adminImportTests);
 router.get('/admin/analytics', requireRoles('ADMIN', 'VERIFIER', 'LAB_OPERATOR'), getAdminAnalytics);
 router.get('/admin/users', requireRoles('ADMIN'), adminListUsers);
 router.patch('/admin/users/:userId', requireRoles('ADMIN'), adminUpdateUser);

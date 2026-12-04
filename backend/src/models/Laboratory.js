@@ -96,6 +96,9 @@ const laboratorySchema = new mongoose.Schema(
     accreditedParameters: { type: [String], default: [] },
     accreditation: { type: accreditationSchema, default: () => ({}) },
     originalReference: { type: String, trim: true, default: '' },
+    jjmLabId: { type: String, trim: true, default: '' },
+    jjmDistrictId: { type: String, trim: true, default: '' },
+    parameterCount: { type: Number, default: 0 },
     phedManagementCategory: { type: String, trim: true, default: '' },
     locationStatus: {
       type: String,
