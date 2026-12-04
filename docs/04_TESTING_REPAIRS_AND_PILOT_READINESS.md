@@ -29,7 +29,7 @@
 | **Frontend Tests (`cd frontend; node --test tests/frontend.test.js`)** | **`2 / 2` passed** (`0` failed) |
 | **Frontend Lint (`cd frontend; npm run lint`)** | **`0` errors**, **`13` existing warnings** (`react(set-state-in-effect)`) |
 | **Production Build (`cd frontend; npm run build`)** | **Successful** (`0` errors, `796ms`, `55` PWA precached entries, `798.57 KiB`) |
-| **Live API Checks (`watersafe_connect` via Vite `/api/v1`)** | `labs=374`, `gwTotal=3745` (`11462` observations), `sources=943`, `standards=11`, `resources=4` (`users: 1`) |
+| **Live API Checks (`watersafe_connect` via Vite `/api/v1`)** | `14` public endpoints (`200 OK`), `19` admin endpoints (`200 OK` authenticated, `401` unauthenticated, `403` missing CSRF), `labs=374`, `gwTotal=3745` (`11462` observations), `sources=943`, `standards=11`, `resources=4` |
 | **Live Headless Chrome (`320px–1440px` & Lighthouse)** | **Not tested** on this host (`DevToolsActivePort` not enabled) |
 
 ---
