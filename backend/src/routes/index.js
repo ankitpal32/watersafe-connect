@@ -8,6 +8,10 @@ import {
   adminListDataSources,
   adminImportPublicSources,
   adminListFollowUps,
+  getAdminAnalytics,
+  adminListUsers,
+  adminUpdateUser,
+  getAdminSystemHealth,
   adminListLaboratories,
   adminListReports,
   adminListSourceRequests,
@@ -261,6 +265,10 @@ router.patch('/admin/source-requests/:requestId', requireRoles('ADMIN', 'VERIFIE
 
 router.get('/admin/data-sources', requireRoles('ADMIN', 'VERIFIER'), adminListDataSources);
 router.post('/admin/import/sources', requireRoles('ADMIN'), adminImportPublicSources);
+router.get('/admin/analytics', requireRoles('ADMIN', 'VERIFIER', 'LAB_OPERATOR'), getAdminAnalytics);
+router.get('/admin/users', requireRoles('ADMIN'), adminListUsers);
+router.patch('/admin/users/:userId', requireRoles('ADMIN'), adminUpdateUser);
+router.get('/admin/system-health', requireRoles('ADMIN', 'VERIFIER', 'LAB_OPERATOR'), getAdminSystemHealth);
 router.get('/admin/follow-ups', requireRoles('ADMIN', 'VERIFIER'), adminListFollowUps);
 router.post('/admin/follow-ups', requireRoles('ADMIN', 'VERIFIER'), adminCreateFollowUp);
 router.get('/admin/audit-logs', requireRoles('ADMIN', 'VERIFIER'), adminListAuditLogs);

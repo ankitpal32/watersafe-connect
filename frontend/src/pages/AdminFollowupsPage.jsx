@@ -1,7 +1,7 @@
 import { ArrowLeft } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, Navigate } from 'react-router';
-import { Container } from '../components/ui/Container';
+import { AdminLayout } from '../components/layout/AdminLayout';
 import { useAuth } from '../hooks/useAuth';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { waterSafeApi } from '../services/waterSafeApi';
@@ -26,8 +26,7 @@ export function AdminFollowupsPage() {
   if (!user) return <Navigate to="/login" replace />;
 
   return (
-    <div className="py-8 sm:py-10">
-      <Container className="space-y-6">
+    <AdminLayout title="Follow-up Management">
         <div>
           <Link to="/admin" className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#702900]">
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
@@ -48,7 +47,6 @@ export function AdminFollowupsPage() {
             ))
           )}
         </div>
-      </Container>
-    </div>
+      </AdminLayout>
   );
 }

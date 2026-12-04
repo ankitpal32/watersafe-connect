@@ -69,8 +69,13 @@ export const waterSafeApi = {
       body: JSON.stringify({ decision, notes }),
     });
   },
-  adminListLaboratories() {
-    return apiRequest('/admin/laboratories');
+  adminListLaboratories(params = {}) {
+    const qs = new URLSearchParams();
+    Object.entries(params).forEach(([k, v]) => {
+      if (v) qs.set(k, String(v));
+    });
+    const suffix = qs.toString() ? `?${qs.toString()}` : '';
+    return apiRequest(`/admin/laboratories${suffix}`);
   },
   adminCreateLaboratory(payload) {
     return apiRequest('/admin/laboratories', {
@@ -345,5 +350,25 @@ export const waterSafeApi = {
       method: 'POST',
       body: JSON.stringify(payload),
     });
+  },
+  getAdminAnalytics() {
+    return apiRequest('/admin/analytics');
+  },
+  adminListUsers(params = {}) {
+    const qs = new URLSearchParams();
+    Object.entries(params).forEach(([k, v]) => {
+      if (v) qs.set(k, String(v));
+    });
+    const suffix = qs.toString() ? `?${qs.toString()}` : '';
+    return apiRequest(`/admin/users${suffix}`);
+  },
+  adminUpdateUser(userId, payload) {
+    return apiRequest(`/admin/users/${encodeURIComponent(userId)}`, {
+      method: 'PATCH',
+      body: JSON.stringify(payload),
+    });
+  },
+  getAdminSystemHealth() {
+    return apiRequest('/admin/system-health');
   },
 };

@@ -1,7 +1,7 @@
 import { ArrowLeft, Plus } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { Link, Navigate } from 'react-router';
-import { Container } from '../components/ui/Container';
+import { AdminLayout } from '../components/layout/AdminLayout';
 import { PrimaryButton } from '../components/ui/PrimaryButton';
 import { SecondaryButton } from '../components/ui/SecondaryButton';
 import { useAuth } from '../hooks/useAuth';
@@ -83,8 +83,7 @@ export function AdminSamplesPage() {
   };
 
   return (
-    <div className="py-8 sm:py-10">
-      <Container className="space-y-6">
+    <AdminLayout title="Sample Traceability">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <Link to="/admin" className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#702900]">
@@ -184,7 +183,6 @@ export function AdminSamplesPage() {
             </ul>
           </div>
         )}
-      </Container>
-    </div>
+      </AdminLayout>
   );
 }

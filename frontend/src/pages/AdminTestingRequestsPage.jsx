@@ -1,7 +1,7 @@
 import { ArrowLeft } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { Link, Navigate } from 'react-router';
-import { Container } from '../components/ui/Container';
+import { AdminLayout } from '../components/layout/AdminLayout';
 import { SecondaryButton } from '../components/ui/SecondaryButton';
 import { useAuth } from '../hooks/useAuth';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
@@ -46,8 +46,7 @@ export function AdminTestingRequestsPage() {
   };
 
   return (
-    <div className="py-8 sm:py-10">
-      <Container className="space-y-6">
+    <AdminLayout title="Testing Requests">
         <div>
           <Link to="/admin" className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#702900]">
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
@@ -78,7 +77,6 @@ export function AdminTestingRequestsPage() {
             ))
           )}
         </div>
-      </Container>
-    </div>
+      </AdminLayout>
   );
 }

@@ -1,4 +1,7 @@
 import crypto from 'node:crypto';
+import fs from 'node:fs/promises';
+import mongoose from 'mongoose';
+import { env } from '../config/environment.js';
 import { AuditLog } from '../models/AuditLog.js';
 import { CommunityReport } from '../models/CommunityReport.js';
 import { DataSource } from '../models/DataSource.js';
@@ -11,11 +14,12 @@ import { Report } from '../models/Report.js';
 import { SourceRequest } from '../models/SourceRequest.js';
 import { TestingRequest } from '../models/TestingRequest.js';
 import { TestRecord } from '../models/TestRecord.js';
+import { User, USER_ROLES } from '../models/User.js';
 import { WaterSource } from '../models/WaterSource.js';
 import { assertValidPdfBuffer } from '../middleware/upload.js';
 import { recordAuditLog } from '../services/auditService.js';
 import { storageService } from '../services/storageService.js';
-import { AppError, asyncHandler } from '../utils/errors.js';
+import { AppError, asyncHandler, escapeRegex } from '../utils/errors.js';
 import { parsePagination } from '../utils/pagination.js';
 import {
   createFollowUpSchema,
@@ -97,7 +101,12 @@ export const getAdminOverview = asyncHandler(async (_req, res) => {
     const importedRecords = docs.reduce((s, d) => s + (d.recordCount || 0), 0);
     return {
       connected: totalCount > 0,
-      statusLabel: totalCount > 0 ? 'Connected' : 'Source not connected',
+      statusLabel:
+        totalCount > 0
+          ? 'Connected'
+          : categoryKey === 'public_sources'
+            ? 'SOURCE DATA ACCESS PENDING'
+            : 'Source not connected',
       connectedRecords: totalCount,
       importedRecords,
       lastSuccessfulImport: latest?.lastImportAt || latest?.updatedAt || null,
@@ -250,10 +259,18 @@ export const adminVerifySource = asyncHandler(async (req, res) => {
 });
 
 export const adminListLaboratories = asyncHandler(async (req, res) => {
-  const { page, limit, skip } = parsePagination(req.query, 100, 20);
+  const { page, limit, skip } = parsePagination(req.query, 250, 25);
+  const filter = {};
+  if (req.query.district) filter.district = new RegExp(`^${escapeRegex(req.query.district)}$`, 'i');
+  if (req.query.recognitionType) filter['accreditation.recognitionType'] = String(req.query.recognitionType);
+  if (req.query.locationStatus) filter.locationStatus = String(req.query.locationStatus);
+  if (req.query.q) {
+    const rx = new RegExp(escapeRegex(req.query.q), 'i');
+    filter.$or = [{ laboratoryId: rx }, { name: rx }, { district: rx }];
+  }
   const [items, total] = await Promise.all([
-    Laboratory.find().sort({ createdAt: -1 }).skip(skip).limit(limit),
-    Laboratory.countDocuments(),
+    Laboratory.find(filter).sort({ district: 1, name: 1 }).skip(skip).limit(limit),
+    Laboratory.countDocuments(filter),
   ]);
   res.json({ data: items, pagination: { page, limit, total, totalPages: Math.ceil(total / limit) } });
 });
@@ -662,9 +679,159 @@ export const adminCreateFollowUp = asyncHandler(async (req, res) => {
 
 export const adminListAuditLogs = asyncHandler(async (req, res) => {
   const { page, limit, skip } = parsePagination(req.query, 100, 30);
+  const filter = {};
+  if (req.query.action) filter.action = new RegExp(escapeRegex(req.query.action), 'i');
+  if (req.query.entityType) filter.entityType = String(req.query.entityType);
   const [items, total] = await Promise.all([
-    AuditLog.find().sort({ timestamp: -1 }).skip(skip).limit(limit),
-    AuditLog.countDocuments(),
+    AuditLog.find(filter).sort({ timestamp: -1 }).skip(skip).limit(limit),
+    AuditLog.countDocuments(filter),
   ]);
   res.json({ data: items, pagination: { page, limit, total, totalPages: Math.ceil(total / limit) } });
+});
+
+export const getAdminAnalytics = asyncHandler(async (_req, res) => {
+  const [
+    stationsByDistrict,
+    observationsByYear,
+    parameterCoverage,
+    labsByDistrict,
+    labVerificationStatus,
+    sourceTestingStatus,
+    communityByStatus,
+    monthlyActivity,
+  ] = await Promise.all([
+    GroundwaterStation.aggregate([
+      { $group: { _id: '$district', count: { $sum: 1 } } },
+      { $sort: { count: -1 } },
+      { $limit: 12 },
+    ]),
+    GroundwaterObservation.aggregate([
+      { $match: { observationDate: { $ne: null } } },
+      { $group: { _id: { $year: '$observationDate' }, count: { $sum: 1 } } },
+      { $sort: { _id: 1 } },
+    ]),
+    GroundwaterObservation.aggregate([
+      { $unwind: '$measurements' },
+      { $group: { _id: '$measurements.parameter', count: { $sum: 1 } } },
+      { $sort: { count: -1 } },
+      { $limit: 12 },
+    ]),
+    Laboratory.aggregate([
+      { $group: { _id: '$district', count: { $sum: 1 } } },
+      { $sort: { count: -1 } },
+      { $limit: 12 },
+    ]),
+    Laboratory.aggregate([
+      { $group: { _id: '$accreditation.recognitionType', count: { $sum: 1 } } },
+      { $sort: { count: -1 } },
+    ]),
+    WaterSource.aggregate([
+      { $group: { _id: '$identityVerificationStatus', count: { $sum: 1 } } },
+      { $sort: { count: -1 } },
+    ]),
+    CommunityReport.aggregate([
+      { $group: { _id: '$moderationStatus', count: { $sum: 1 } } },
+      { $sort: { count: -1 } },
+    ]),
+    AuditLog.aggregate([
+      {
+        $group: {
+          _id: { $dateToString: { format: '%Y-%m', date: '$timestamp' } },
+          count: { $sum: 1 },
+        },
+      },
+      { $sort: { _id: -1 } },
+      { $limit: 12 },
+    ]),
+  ]);
+
+  res.json({
+    data: {
+      stationsByDistrict,
+      observationsByYear,
+      parameterCoverage,
+      labsByDistrict,
+      labVerificationStatus,
+      sourceTestingStatus,
+      communityByStatus,
+      monthlyActivity,
+    },
+  });
+});
+
+export const adminListUsers = asyncHandler(async (req, res) => {
+  const filter = {};
+  if (req.query.role) filter.role = String(req.query.role);
+  if (req.query.q) {
+    const rx = new RegExp(escapeRegex(req.query.q), 'i');
+    filter.$or = [{ name: rx }, { email: rx }, { organization: rx }];
+  }
+  const users = await User.find(filter)
+    .select('-passwordHash -__v')
+    .sort({ createdAt: -1 })
+    .limit(100);
+  res.json({ data: users, roles: USER_ROLES });
+});
+
+export const adminUpdateUser = asyncHandler(async (req, res) => {
+  const { userId } = req.params;
+  if (String(userId) === String(req.session.user.id)) {
+    throw new AppError(
+      403,
+      'Administrators cannot modify their own role or deactivate their own account.',
+      'SELF_MODIFICATION_FORBIDDEN'
+    );
+  }
+  const target = await User.findById(userId).select('-passwordHash');
+  if (!target) {
+    throw new AppError(404, 'User not found.', 'USER_NOT_FOUND');
+  }
+  const prevValues = { role: target.role, isActive: target.isActive };
+  if (req.body.role !== undefined) {
+    if (!USER_ROLES.includes(req.body.role)) {
+      throw new AppError(400, 'Invalid role.', 'INVALID_ROLE');
+    }
+    target.role = req.body.role;
+  }
+  if (typeof req.body.isActive === 'boolean') {
+    target.isActive = req.body.isActive;
+  }
+  await target.save();
+  await recordAuditLog({
+    actorId: req.session.user.id,
+    action: 'update_user_access',
+    entityType: 'User',
+    entityId: String(target._id),
+    changeSummary: `Updated user ${target.email} access`,
+    previousValues: prevValues,
+    newValues: { role: target.role, isActive: target.isActive },
+    requestId: req.requestId,
+  });
+  res.json({ data: target });
+});
+
+export const getAdminSystemHealth = asyncHandler(async (_req, res) => {
+  const dbReady = mongoose.connection.readyState === 1;
+  let storageAccessible = false;
+  try {
+    await fs.access(env.reportStoragePath);
+    storageAccessible = true;
+  } catch {
+    storageAccessible = false;
+  }
+  const dataSources = await DataSource.find().select(
+    'sourceId datasetName lastImportAt failedImports validationStatus'
+  );
+  res.json({
+    data: {
+      apiStatus: 'online',
+      databaseConnected: dbReady,
+      databaseName: env.dbName,
+      storageAccessible,
+      uptimeSeconds: Math.round(process.uptime()),
+      nodeEnv: env.nodeEnv,
+      dataSources,
+      checkedAt: new Date().toISOString(),
+    },
+  });
 });
