@@ -1,0 +1,21 @@
+{
+  "online": "You're connected. Information can be updated.",
+  "offlineWithData": "You're offline. Showing previously saved information.",
+  "offlineWithoutData": "Internet connection unavailable. Reconnect to access this information.",
+  "updating": "Checking for updated information.",
+  "savedCopyBadge": "Offline saved copy",
+  "retrievedOn": "Information retrieved on",
+  "offlineStaleNotice": "Current information could not be checked because the device is offline. Stored information does not establish the current water quality of this source.",
+  "mapOfflineTitle": "Geographical map requires an internet connection",
+  "mapOfflineDescription": "OpenStreetMap tiles are not pre-cached for offline use. Switch to the text-based source list or reconnect to view the interactive map.",
+  "submissionBlockedOffline": "You are currently offline. Your request has not been submitted. Please reconnect before submitting.",
+  "clearOfflineData": "Clear saved offline data",
+  "offlineCleared": "Saved offline public records have been removed from this device.",
+  "savedCountLabel": "Saved public source records on this device",
+  "installTitle": "Install WaterSafe Connect",
+  "installDescription": "Install on your home screen for faster access to educational guides and saved public source records.",
+  "installBtn": "Install WaterSafe",
+  "installIosHint": "On iPhone/iPad Safari, tap Share and choose 'Add to Home Screen'.",
+  "updateAvailable": "A newer version of WaterSafe Connect is ready.",
+  "updateReloadBtn": "Reload to Update"
+}

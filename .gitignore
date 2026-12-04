@@ -1,0 +1,9 @@
+node_modules/
+.env
+backend/.env
+frontend/dist/
+backend/storage/reports/
+*.log
+.DS_Store
+data/raw/boundaries/districts/district_nwic.GeoJSON
+data/raw/boundaries/districts/district_nwic_geojson.zip

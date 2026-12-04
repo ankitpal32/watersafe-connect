@@ -1,0 +1,31 @@
+{
+  "skipToContent": "Skip to main content",
+  "helpTitle": "Help & Public Support Guide",
+  "helpSubtitle": "Plain-language guidance on using WaterSafe Connect, scanning QR labels, reading testing history, and understanding offline copies.",
+  "sections": [
+    {
+      "title": "How to find a water source",
+      "body": "Use Explore Sources to search by District, Block, Village, or WaterSafe Source ID. You can switch between the interactive map and the accessible list view at any time."
+    },
+    {
+      "title": "How to scan a QR code",
+      "body": "Point your phone camera at a verified WaterSafe Connect QR label. Verify the website domain before opening. The page shows documented records—it never certifies that water is currently safe."
+    },
+    {
+      "title": "How to understand testing history",
+      "body": "Each test shows the exact sample collection date, laboratory, measurement unit, and BIS IS 10500:2012 comparison. Older tests are historical records only."
+    },
+    {
+      "title": "How to access official laboratory testing",
+      "body": "Visit Request Water Testing to view accredited laboratories and open the official Jal Jeevan Mission WQMIS portal to register a sample."
+    },
+    {
+      "title": "How community reports are reviewed",
+      "body": "Submitted observations enter moderation review and are never published unverified. A WaterSafe observation is not an official government grievance."
+    },
+    {
+      "title": "What offline information means",
+      "body": "When offline, WaterSafe Connect can display previously saved public source records with their exact retrieval timestamp. Forms cannot be submitted while offline."
+    }
+  ]
+}

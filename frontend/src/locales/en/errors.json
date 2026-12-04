@@ -1,0 +1,7 @@
+{
+  "NETWORK_ERROR": "Internet connection unavailable. Please reconnect and try again.",
+  "DATA_UNAVAILABLE": "No approved records are currently available for this source.",
+  "SERVER_UNAVAILABLE": "WaterSafe is temporarily unable to retrieve this information.",
+  "OFFLINE_SUBMISSION": "Your request has not been submitted because the device is offline.",
+  "REPORT_REVIEW_PENDING": "Your document has been received and is awaiting review."
+}

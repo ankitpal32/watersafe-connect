@@ -1,0 +1,1958 @@
+{
+  "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list",
+  "downloadUrl": "https://maps.wbphed.gov.in/house_hold-2020/public_controllers/getlabnabldownload?",
+  "fileHash": "184fa7123603a987b583e3737d8b62fce3d0fc705a70e792457372cbca6bfda9",
+  "header": [
+    "Total no. of Laboratory NABL Accredited / Recognized",
+    "",
+    "",
+    ""
+  ],
+  "count": 216,
+  "laboratories": [
+    {
+      "slNo": 1,
+      "district": "Pashim Medinipur",
+      "name": "Abash Saradamoyee Unnayan Parishad Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 2,
+      "district": "Purba Medinipur",
+      "name": "Abhyudaya Haldia Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 3,
+      "district": "Birbhum",
+      "name": "Ahmadpur Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 4,
+      "district": "Purba Bardhaman",
+      "name": "Aikatan Devolopment Society Gushkara Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 5,
+      "district": "Kalimpong",
+      "name": "Algarah Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 6,
+      "district": "Alipurduar",
+      "name": "Alipurduar District Laboratory",
+      "officialStatus": "Accredited",
+      "recognitionType": "nabl_accredited",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 7,
+      "district": "Hooghly",
+      "name": "Amartya Rural Welfare & Research Centre water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 8,
+      "district": "South 24 Parganas",
+      "name": "Amtala Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 9,
+      "district": "Howrah",
+      "name": "Anandaniketan Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 10,
+      "district": "Purba Bardhaman",
+      "name": "Anukhal Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 11,
+      "district": "North 24 Parganas",
+      "name": "Asesh Roy Sub District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 12,
+      "district": "North 24 Parganas",
+      "name": "Bagda Sub District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 13,
+      "district": "Purulia",
+      "name": "Bagmundi Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 14,
+      "district": "Nadia",
+      "name": "Bagula Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 15,
+      "district": "South 24 Parganas",
+      "name": "Bakkhali Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 16,
+      "district": "Purulia",
+      "name": "Balarampur WTP Sub-District WAter TestingLaboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 17,
+      "district": "Pashim Medinipur",
+      "name": "Balichak Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 18,
+      "district": "Maldah",
+      "name": "Balupur WTP Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 19,
+      "district": "Bankura",
+      "name": "Bankura District Water Testing Laboratory",
+      "officialStatus": "Accredited",
+      "recognitionType": "nabl_accredited",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 20,
+      "district": "Bankura",
+      "name": "Bankura-II Sub District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 21,
+      "district": "Nadia",
+      "name": "Bara Andulia Mahila Samity Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 22,
+      "district": "Purulia",
+      "name": "Barabazar Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 23,
+      "district": "Purba Bardhaman",
+      "name": "Bardhaman District Laboratory",
+      "officialStatus": "Accredited",
+      "recognitionType": "nabl_accredited",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 24,
+      "district": "Purba Bardhaman",
+      "name": "Barshul Sub District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 25,
+      "district": "South 24 Parganas",
+      "name": "Baruipur WTP Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 26,
+      "district": "South 24 Parganas",
+      "name": "Basanti Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 27,
+      "district": "North 24 Parganas",
+      "name": "Basirhat Sub District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 28,
+      "district": "Pashim Medinipur",
+      "name": "Belda Sub District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 29,
+      "district": "Pashim Medinipur",
+      "name": "Belda Suryaprabha Guchha Samity Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 30,
+      "district": "Jhargram",
+      "name": "Belpahari Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 31,
+      "district": "Murshidabad",
+      "name": "Berhampore Mechanical Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 32,
+      "district": "Pashim Medinipur",
+      "name": "Bhikni Nischintapur Sub District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 33,
+      "district": "Nadia",
+      "name": "Binay Badal Dinesh Club Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 34,
+      "district": "Birbhum",
+      "name": "Birbhum District Water Testing Laboratory",
+      "officialStatus": "Accredited",
+      "recognitionType": "nabl_accredited",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 35,
+      "district": "Alipurduar",
+      "name": "Birpara Sub District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 36,
+      "district": "North 24 Parganas",
+      "name": "Bishnupur Sub District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 37,
+      "district": "Bankura",
+      "name": "Bishnupur Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 38,
+      "district": "North 24 Parganas",
+      "name": "Bithari Disha Sub District Sub District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 39,
+      "district": "North 24 Parganas",
+      "name": "Bodai Sub District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 40,
+      "district": "Birbhum",
+      "name": "Bolpur Mechanical Division Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 41,
+      "district": "Purba Bardhaman",
+      "name": "Bonnabagram Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 42,
+      "district": "Coochbehar",
+      "name": "Boy's Recreation Club Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 43,
+      "district": "Bankura",
+      "name": "Brajarajpur Tentulia Mahila & Sishu Kalyan Samity Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 44,
+      "district": "South 24 Parganas",
+      "name": "Buita Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 45,
+      "district": "Maldah",
+      "name": "Bulbulchandi Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 46,
+      "district": "Purulia",
+      "name": "Bundwan WTP Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 47,
+      "district": "South 24 Parganas",
+      "name": "Canning Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 48,
+      "district": "North 24 Parganas",
+      "name": "Central District Laboratory",
+      "officialStatus": "Accredited",
+      "recognitionType": "nabl_accredited",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 49,
+      "district": "Jalpaiguri",
+      "name": "Chalsa Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 50,
+      "district": "Maldah",
+      "name": "Chanchol Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 51,
+      "district": "Hooghly",
+      "name": "Chandannagar Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 52,
+      "district": "North 24 Parganas",
+      "name": "Chandpara Sub District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 53,
+      "district": "Pashim Medinipur",
+      "name": "Chandrakona Municipalty Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 54,
+      "district": "Purulia",
+      "name": "Cheliyama Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 55,
+      "district": "Murshidabad",
+      "name": "Community Polytechnique Cell, Murshidabad Institute of Technology Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 56,
+      "district": "Purba Medinipur",
+      "name": "Contai Sub Divisional Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 57,
+      "district": "Coochbehar",
+      "name": "Coochbehar District Water Testing Laboratory",
+      "officialStatus": "Accredited",
+      "recognitionType": "nabl_accredited",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 58,
+      "district": "Dakshin Dinajpur",
+      "name": "Dakshin Dinajpur District Water Testing Laboratory",
+      "officialStatus": "Accredited",
+      "recognitionType": "nabl_accredited",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 59,
+      "district": "South 24 Parganas",
+      "name": "Dakshin Roypur Water Treatment Plant State Referral Laboratory",
+      "officialStatus": "Accredited",
+      "recognitionType": "nabl_accredited",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 60,
+      "district": "Pashim Medinipur",
+      "name": "Dantan Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 61,
+      "district": "Maldah",
+      "name": "Dariapur WTP Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 62,
+      "district": "Darjeeling",
+      "name": "Darjeeling District laboratory",
+      "officialStatus": "Accredited",
+      "recognitionType": "nabl_accredited",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 63,
+      "district": "Jalpaiguri",
+      "name": "Dhupguri Municipal Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 64,
+      "district": "South 24 Parganas",
+      "name": "Diamond Harbour Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 65,
+      "district": "Purba Bardhaman",
+      "name": "Dr. Chatterjee's Village Welfare Society Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 66,
+      "district": "Purulia",
+      "name": "Dubra Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 67,
+      "district": "Purba Medinipur",
+      "name": "Erashal Sub-District Laboratory.",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 68,
+      "district": "Murshidabad",
+      "name": "Farakka Block Bidi Shramik Kalyan Samity Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 69,
+      "district": "North 24 Parganas",
+      "name": "Forum of Scientists ,Engineers and Technologists Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 70,
+      "district": "Murshidabad",
+      "name": "Gagtai Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 71,
+      "district": "Howrah",
+      "name": "Gandalpara Nabin Pragati Seva Samity Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 72,
+      "district": "Bankura",
+      "name": "Gangajal Ghati Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 73,
+      "district": "Purba Bardhaman",
+      "name": "Ganganandapur Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 74,
+      "district": "Pashim Medinipur",
+      "name": "Garhbeta Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 75,
+      "district": "Maldah",
+      "name": "Gazole Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 76,
+      "district": "Pashim Medinipur",
+      "name": "Ghatal Sub- District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 77,
+      "district": "Jhargram",
+      "name": "Gidhni Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 78,
+      "district": "Uttar Dinajpur",
+      "name": "Goalpokhar Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 79,
+      "district": "North 24 Parganas",
+      "name": "Gokhna Sub District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 80,
+      "district": "Paschim Bardhaman",
+      "name": "Gopalpur Sub distrct water testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 81,
+      "district": "Jhargram",
+      "name": "Gopiballavpur Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 82,
+      "district": "Purba Medinipur",
+      "name": "Gram Mangal Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 83,
+      "district": "Nadia",
+      "name": "Habibpur Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 84,
+      "district": "North 24 Parganas",
+      "name": "Habra Sub District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 85,
+      "district": "Purba Medinipur",
+      "name": "Haldia Sub-District Laboratory.",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 86,
+      "district": "Coochbehar",
+      "name": "Haldibari Sub District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 87,
+      "district": "Nadia",
+      "name": "Haranagar Samabay Krishi Unnayan Samity Ltd Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 88,
+      "district": "Murshidabad",
+      "name": "Hariharpara Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 89,
+      "district": "Hooghly",
+      "name": "Haripal Sub District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 90,
+      "district": "Murshidabad",
+      "name": "Haripur Dr. Ambedkar Jana Seva Mission Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 91,
+      "district": "North 24 Parganas",
+      "name": "Haroa Sub District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 92,
+      "district": "Uttar Dinajpur",
+      "name": "Hemtabad Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 93,
+      "district": "Bankura",
+      "name": "Hijaldiha Vivekananda Seva Samity Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 94,
+      "district": "North 24 Parganas",
+      "name": "Hingalganj Sub District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 95,
+      "district": "Hooghly",
+      "name": "Hooghly District Water Testing Laboratory",
+      "officialStatus": "Accredited",
+      "recognitionType": "nabl_accredited",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 96,
+      "district": "Howrah",
+      "name": "Howrah District Water Testing Laboratory",
+      "officialStatus": "Accredited",
+      "recognitionType": "nabl_accredited",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 97,
+      "district": "Purulia",
+      "name": "Hura Sub district Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 98,
+      "district": "Uttar Dinajpur",
+      "name": "Islampur Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 99,
+      "district": "Murshidabad",
+      "name": "Islampur Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 100,
+      "district": "Uttar Dinajpur",
+      "name": "Itahar Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 101,
+      "district": "Murshidabad",
+      "name": "Jalangi Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 102,
+      "district": "Jalpaiguri",
+      "name": "Jalpaiguri District Laboratory",
+      "officialStatus": "Accredited",
+      "recognitionType": "nabl_accredited",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 103,
+      "district": "Hooghly",
+      "name": "Jangipara Sub District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 104,
+      "district": "Murshidabad",
+      "name": "Jangipur Water Treatment Plant Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 105,
+      "district": "Purulia",
+      "name": "Jhalda WTP Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 106,
+      "district": "Purulia",
+      "name": "Jhalda I Sub district Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 107,
+      "district": "Jhargram",
+      "name": "Jhargram Mahakuma Janashiksha Prasar Samity Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 108,
+      "district": "Murshidabad",
+      "name": "Joykrishnapur Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 109,
+      "district": "Purulia",
+      "name": "Joypur Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 110,
+      "district": "South 24 Parganas",
+      "name": "Kakdwip Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 111,
+      "district": "Paschim Bardhaman",
+      "name": "Kalyaneswari Water works sub district water testing Laboartry",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 112,
+      "district": "Nadia",
+      "name": "Kalyani State Referral Laboratory",
+      "officialStatus": "Accredited",
+      "recognitionType": "nabl_accredited",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 113,
+      "district": "Hooghly",
+      "name": "Kamarpukur Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 114,
+      "district": "Birbhum",
+      "name": "Kanachi Khadi Bhandar Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 115,
+      "district": "Pashim Medinipur",
+      "name": "Kangsabati Guchha Samity Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 116,
+      "district": "Purulia",
+      "name": "Kashipur Sub istrict Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 117,
+      "district": "South 24 Parganas",
+      "name": "Kensily Azad Sporting Club Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 118,
+      "district": "Pashim Medinipur",
+      "name": "Keshiary Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 119,
+      "district": "Pashim Medinipur",
+      "name": "Kharagpur Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 120,
+      "district": "Birbhum",
+      "name": "Khayrasole Pally Mongal Samity Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 121,
+      "district": "Purba Medinipur",
+      "name": "Kolaghat Sub-District Laboratory.",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 122,
+      "district": "Nadia",
+      "name": "Krishnaganj Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 123,
+      "district": "Purba Medinipur",
+      "name": "Kudi Sub-District Laboratory.",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 124,
+      "district": "Dakshin Dinajpur",
+      "name": "Kushmandi Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 125,
+      "district": "Murshidabad",
+      "name": "Lalbagh Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 126,
+      "district": "Jhargram",
+      "name": "Lalgarh Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 127,
+      "district": "Paschim Bardhaman",
+      "name": "Laudaha Sub-District water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 128,
+      "district": "Purba Medinipur",
+      "name": "Lokajagaran Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 129,
+      "district": "Murshidabad",
+      "name": "Mahyampur Water Treatment Plant Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 130,
+      "district": "Maldah",
+      "name": "Malda District Water Testing Laboratory",
+      "officialStatus": "Accredited",
+      "recognitionType": "nabl_accredited",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 131,
+      "district": "Purulia",
+      "name": "Manbazar II Sub district Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 132,
+      "district": "North 24 Parganas",
+      "name": "Mangal Pandey Water Treatment Plant District Laboratory",
+      "officialStatus": "Accredited",
+      "recognitionType": "nabl_accredited",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 133,
+      "district": "Maldah",
+      "name": "Manikchak Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 134,
+      "district": "Coochbehar",
+      "name": "Mathabhanga Sub-District water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 135,
+      "district": "Birbhum",
+      "name": "Mayureswar Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 136,
+      "district": "Pashim Medinipur",
+      "name": "Medinipur District Water Testing Laboratory",
+      "officialStatus": "Accredited",
+      "recognitionType": "nabl_accredited",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 137,
+      "district": "Coochbehar",
+      "name": "Mekliganj Sub District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 138,
+      "district": "Dakshin Dinajpur",
+      "name": "Molladighi Rural Development Society Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 139,
+      "district": "Purba Bardhaman",
+      "name": "Monteswar Sub District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 140,
+      "district": "Purba Medinipur",
+      "name": "Moyna Sub-District Laboratory.",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 141,
+      "district": "Bankura",
+      "name": "Mukutmanipur Water Treatment Plant Site Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 142,
+      "district": "Birbhum",
+      "name": "Murarai Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 143,
+      "district": "Murshidabad",
+      "name": "Murshidabad District Water Testing Laboratory",
+      "officialStatus": "Accredited",
+      "recognitionType": "nabl_accredited",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 144,
+      "district": "Nadia",
+      "name": "Nadia District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 145,
+      "district": "Nadia",
+      "name": "Nadia Zilla Ganatantric Mohila Samabay Rindan Samity Limited Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 146,
+      "district": "Birbhum",
+      "name": "Nalhati Sub District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 147,
+      "district": "Kalimpong",
+      "name": "Neorakhola Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 148,
+      "district": "Hooghly",
+      "name": "Netaji Mahavidyalaya Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 149,
+      "district": "North 24 Parganas",
+      "name": "North 24 Paraganas District Laboratory",
+      "officialStatus": "Accredited",
+      "recognitionType": "nabl_accredited",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 150,
+      "district": "Bankura",
+      "name": "Onda Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 151,
+      "district": "Pashim Medinipur",
+      "name": "Pallimangal Guchha Samity Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 152,
+      "district": "Purba Bardhaman",
+      "name": "Parulia Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 153,
+      "district": "Dakshin Dinajpur",
+      "name": "Paschim Banga Vigyan Mancha Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 154,
+      "district": "North 24 Parganas",
+      "name": "Paschim Banga Vigyan Mancha Sub District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 155,
+      "district": "South 24 Parganas",
+      "name": "Paschim Banga Vigyan Mancha Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 156,
+      "district": "Paschim Bardhaman",
+      "name": "Paschim Bardhhaman Water Testing District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 157,
+      "district": "Birbhum",
+      "name": "Patelnagar Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 158,
+      "district": "North 24 Parganas",
+      "name": "Pather Panchali Seva Samity Sub District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 159,
+      "district": "Dakshin Dinajpur",
+      "name": "Patiram Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 160,
+      "district": "Bankura",
+      "name": "Patrasayar Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 161,
+      "district": "Purba Medinipur",
+      "name": "Purba Medinipur District Water Testing Laboratory",
+      "officialStatus": "Accredited",
+      "recognitionType": "nabl_accredited",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 162,
+      "district": "Purulia",
+      "name": "Purulia District Water Testing Laboratory",
+      "officialStatus": "Accredited",
+      "recognitionType": "nabl_accredited",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 163,
+      "district": "Purulia",
+      "name": "Raghunathpur Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 164,
+      "district": "Purulia",
+      "name": "Raghunathpur WTP Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 165,
+      "district": "South 24 Parganas",
+      "name": "Raidighi Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 166,
+      "district": "Bankura",
+      "name": "Raipur Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 167,
+      "district": "Jalpaiguri",
+      "name": "Rajganj Welfare Organization Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 168,
+      "district": "South 24 Parganas",
+      "name": "Ramganga Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 169,
+      "district": "South 24 Parganas",
+      "name": "Ramkrishna Mission LoKa Shiksha Parishad ,Mathurapur Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 170,
+      "district": "South 24 Parganas",
+      "name": "Ramkrishna Mission LoKa Shiksha Parishad ,Narendrapur Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 171,
+      "district": "Purba Medinipur",
+      "name": "Ramnagar Sub-District Laboratory.",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 172,
+      "district": "Birbhum",
+      "name": "Rampurhat Paribesh Pariseva Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 173,
+      "district": "Howrah",
+      "name": "Ranapara Gram Bikash Kendra Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 174,
+      "district": "Murshidabad",
+      "name": "Rejinagar Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 175,
+      "district": "Murshidabad",
+      "name": "Rural National Club Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 176,
+      "district": "South 24 Parganas",
+      "name": "Sagar Mangal Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 177,
+      "district": "Murshidabad",
+      "name": "Sagardighi Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 178,
+      "district": "Maldah",
+      "name": "Sahapur Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 179,
+      "district": "Pashim Medinipur",
+      "name": "Sahid Khudiram Seva Samity Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 180,
+      "district": "Murshidabad",
+      "name": "Salar Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 181,
+      "district": "Bankura",
+      "name": "Saltora Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 182,
+      "district": "Alipurduar",
+      "name": "Samuktala Sub District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 183,
+      "district": "Bankura",
+      "name": "Sanabandh Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 184,
+      "district": "Purba Bardhaman",
+      "name": "Sankari Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 185,
+      "district": "Maldah",
+      "name": "Sanskriti -O- Samaj Unnayan Parishad Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 186,
+      "district": "Purulia",
+      "name": "Santuri Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 187,
+      "district": "Bankura",
+      "name": "Sarberia Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 188,
+      "district": "Pashim Medinipur",
+      "name": "Sarbik Gram Vikash Kendra Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 189,
+      "district": "Hooghly",
+      "name": "Sarvik Vivekananda Gram Seva Sanstha Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 190,
+      "district": "Purba Bardhaman",
+      "name": "Satgachia Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 191,
+      "district": "Purba Bardhaman",
+      "name": "Sehera Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 192,
+      "district": "Hooghly",
+      "name": "Serampore Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 193,
+      "district": "Pashim Medinipur",
+      "name": "Serbera Sub District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 194,
+      "district": "Purba Medinipur",
+      "name": "Serkhanchak Sub-District Water Testing Laboratory.",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 195,
+      "district": "Murshidabad",
+      "name": "Sevabrata Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 196,
+      "district": "Purba Bardhaman",
+      "name": "Shaktigarh Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 197,
+      "district": "Purba Bardhaman",
+      "name": "Shastri Smrity Sangaha Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 198,
+      "district": "Howrah",
+      "name": "Silampur Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 199,
+      "district": "Bankura",
+      "name": "Simlapal Sub District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 200,
+      "district": "Darjeeling",
+      "name": "Sindhap Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 201,
+      "district": "Purulia",
+      "name": "Sirkabad Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 202,
+      "district": "Coochbehar",
+      "name": "Sitalkuchi Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 203,
+      "district": "Bankura",
+      "name": "Sonamukhi Sub District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 204,
+      "district": "South 24 Parganas",
+      "name": "South 24 Paraganas District Water Testing Laboratory",
+      "officialStatus": "Accredited",
+      "recognitionType": "nabl_accredited",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 205,
+      "district": "Purba Medinipur",
+      "name": "Sri Ramakrishna Guccha Samity Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 206,
+      "district": "Murshidabad",
+      "name": "Surangapur Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 207,
+      "district": "Bankura",
+      "name": "Taldangra Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 208,
+      "district": "Purba Medinipur",
+      "name": "Tamralipta Guchchha Samity Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 209,
+      "district": "Coochbehar",
+      "name": "Taterkuthi Netaji Sangha Sub-District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 210,
+      "district": "Nadia",
+      "name": "Tehatta Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 211,
+      "district": "Uttar Dinajpur",
+      "name": "Uttar Dinajpur District Laboratory",
+      "officialStatus": "Accredited",
+      "recognitionType": "nabl_accredited",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 212,
+      "district": "Purba Medinipur",
+      "name": "Vivekananda Kalyan Parishad Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 213,
+      "district": "Purba Medinipur",
+      "name": "Vivekananda Yuba Parishad Sub-District Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 214,
+      "district": "North 24 Parganas",
+      "name": "WBCADC Deganga Project Sub District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 215,
+      "district": "Nadia",
+      "name": "West Bengal Comprehensive Area Development Corporation Ranaghat II Project Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    },
+    {
+      "slNo": 216,
+      "district": "North 24 Parganas",
+      "name": "Youth Devolpment Centre Sub District Water Testing Laboratory",
+      "officialStatus": "Recognized",
+      "recognitionType": "government_recognition",
+      "laboratoryCategory": "government_phed",
+      "sourceUrl": "https://maps.wbphed.gov.in/house_hold-2020/nabl-laboratory-list"
+    }
+  ]
+}

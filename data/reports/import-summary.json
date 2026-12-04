@@ -1,0 +1,218 @@
+{
+  "processedAt": "2026-12-03T17:35:33.025248+00:00",
+  "totalRows": 7570,
+  "distinctMonitoringStations": 1507,
+  "observationDateRange": {
+    "min": "2000-05-25",
+    "max": "2021-05-30"
+  },
+  "coordinates": {
+    "valid": 7570
+  },
+  "dates": {
+    "valid": 7570
+  },
+  "lgdMatching": {
+    "exact_lgd_code_match": 7511,
+    "unmatched_lgd_code": 59
+  },
+  "pointInPolygon": {
+    "inside_matched_district": 7239,
+    "outside_matched_district": 272,
+    "unmatched_district_boundary": 59
+  },
+  "exactDuplicateRows": 0,
+  "repeatedStationDatePairs": 36,
+  "stationsWithCoordinateConflict": 78,
+  "parameterCompleteness": {
+    "Potential of Hydrogen (pH)": {
+      "unit": "pH",
+      "valid_numeric": 7144,
+      "qualifier_only": 0,
+      "missing": 426,
+      "invalid": 0
+    },
+    "Electric Conductivity (μS/cm)": {
+      "unit": "μS/cm",
+      "valid_numeric": 7568,
+      "qualifier_only": 0,
+      "missing": 2,
+      "invalid": 0
+    },
+    "Total Dissolved Solids (mg/L)": {
+      "unit": "mg/L",
+      "valid_numeric": 905,
+      "qualifier_only": 0,
+      "missing": 6665,
+      "invalid": 0
+    },
+    "Carbonate (mg/L)": {
+      "unit": "mg/L",
+      "valid_numeric": 2036,
+      "qualifier_only": 0,
+      "missing": 5534,
+      "invalid": 0
+    },
+    "Bicarbonate (mg/L)": {
+      "unit": "mg/L",
+      "valid_numeric": 7146,
+      "qualifier_only": 0,
+      "missing": 424,
+      "invalid": 0
+    },
+    "Total Alkalinity (mg/L as CaCO3)": {
+      "unit": "mg/L as CaCO3",
+      "valid_numeric": 989,
+      "qualifier_only": 0,
+      "missing": 6581,
+      "invalid": 0
+    },
+    "Chloride (mg/L)": {
+      "unit": "mg/L",
+      "valid_numeric": 7123,
+      "qualifier_only": 0,
+      "missing": 447,
+      "invalid": 0
+    },
+    "Nitrate N (mgN/L)": {
+      "unit": "mgN/L",
+      "valid_numeric": 0,
+      "qualifier_only": 0,
+      "missing": 7570,
+      "invalid": 0
+    },
+    "Sulphate (mg/L)": {
+      "unit": "mg/L",
+      "valid_numeric": 5415,
+      "qualifier_only": 0,
+      "missing": 2155,
+      "invalid": 0
+    },
+    "Phosphate(mg/L)": {
+      "unit": "mg/L",
+      "valid_numeric": 150,
+      "qualifier_only": 0,
+      "missing": 7420,
+      "invalid": 0
+    },
+    "Silica(mg/L)": {
+      "unit": "mg/L",
+      "valid_numeric": 1654,
+      "qualifier_only": 0,
+      "missing": 5916,
+      "invalid": 0
+    },
+    "Fluoride (mg/L)": {
+      "unit": "mg/L",
+      "valid_numeric": 0,
+      "qualifier_only": 0,
+      "missing": 7570,
+      "invalid": 0
+    },
+    "Total Hardness (mgCaCO3/L)": {
+      "unit": "mgCaCO3/L",
+      "valid_numeric": 6786,
+      "qualifier_only": 0,
+      "missing": 784,
+      "invalid": 0
+    },
+    "Calcium (mg/L)": {
+      "unit": "mg/L",
+      "valid_numeric": 7157,
+      "qualifier_only": 0,
+      "missing": 413,
+      "invalid": 0
+    },
+    "Magnesium (mg/L)": {
+      "unit": "mg/L",
+      "valid_numeric": 7155,
+      "qualifier_only": 0,
+      "missing": 415,
+      "invalid": 0
+    },
+    "Sodium (mg/L)": {
+      "unit": "mg/L",
+      "valid_numeric": 7037,
+      "qualifier_only": 0,
+      "missing": 533,
+      "invalid": 0
+    },
+    "Potassium (mg/L)": {
+      "unit": "mg/L",
+      "valid_numeric": 0,
+      "qualifier_only": 0,
+      "missing": 7570,
+      "invalid": 0
+    },
+    "Iron(mg/L)": {
+      "unit": "mg/L",
+      "valid_numeric": 2676,
+      "qualifier_only": 0,
+      "missing": 4894,
+      "invalid": 0
+    },
+    "Arsenic (mg/L)": {
+      "unit": "mg/L",
+      "valid_numeric": 354,
+      "qualifier_only": 0,
+      "missing": 7216,
+      "invalid": 0
+    },
+    "Uranium(mg/L)": {
+      "unit": "mg/L",
+      "valid_numeric": 0,
+      "qualifier_only": 0,
+      "missing": 7570,
+      "invalid": 0
+    },
+    "Manganese (mg/L)": {
+      "unit": "mg/L",
+      "valid_numeric": 0,
+      "qualifier_only": 0,
+      "missing": 7570,
+      "invalid": 0
+    },
+    "Copper (mg/L)": {
+      "unit": "mg/L",
+      "valid_numeric": 0,
+      "qualifier_only": 0,
+      "missing": 7570,
+      "invalid": 0
+    },
+    "Lead (mg/L)": {
+      "unit": "mg/L",
+      "valid_numeric": 0,
+      "qualifier_only": 0,
+      "missing": 7570,
+      "invalid": 0
+    },
+    "Zinc (mg/L)": {
+      "unit": "mg/L",
+      "valid_numeric": 0,
+      "qualifier_only": 0,
+      "missing": 7570,
+      "invalid": 0
+    },
+    "Nickel (mg/L)": {
+      "unit": "mg/L",
+      "valid_numeric": 0,
+      "qualifier_only": 0,
+      "missing": 7570,
+      "invalid": 0
+    },
+    "Cadmium (mg/L)": {
+      "unit": "mg/L",
+      "valid_numeric": 0,
+      "qualifier_only": 0,
+      "missing": 7570,
+      "invalid": 0
+    },
+    "Chromium (mg/L)": {
+      "unit": "mg/L",
+      "valid_numeric": 0,
+      "qualifier_only": 0,
+      "missing": 7570,
+      "invalid": 0
+    }
+  }
+}
